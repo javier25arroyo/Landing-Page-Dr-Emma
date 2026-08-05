@@ -1,0 +1,3 @@
+[submodule "claude/plugins/genjutsu"]
+	path = claude/plugins/genjutsu
+	url = https://github.com/AThevon/genjutsu.git
