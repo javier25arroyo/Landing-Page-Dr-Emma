@@ -69,7 +69,7 @@ export default function BeforeAfterSlider() {
         <div className="h-full w-0.5 bg-cream/80 shadow-[0_1px_3px_rgba(0,0,0,0.1)]" />
         <motion.div
           whileTap={{ scale: 1.1 }}
-          className="absolute flex size-10 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10"
+          className="absolute flex size-11 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 md:size-10"
         >
           <img src="/assets/icons/slider-handle.svg" alt="" className="size-5" />
         </motion.div>

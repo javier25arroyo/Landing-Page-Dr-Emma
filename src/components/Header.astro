@@ -9,7 +9,7 @@ const links = [
 ---
 
 <header class="sticky top-0 z-50 border-b border-black/5 bg-cream/85 backdrop-blur">
-  <div class="mx-auto flex max-w-[1152px] items-center justify-between px-6 py-4">
+  <div class="mx-auto flex max-w-[1152px] items-center justify-between gap-3 px-6 py-4">
     <a href="#top" class="flex items-center">
       <img src="/assets/icon/logo-02.png" alt="Dra. Emmanuela Mata" class="h-11 w-auto" />
     </a>
@@ -22,11 +22,74 @@ const links = [
       ))}
     </nav>
 
-    <a
-      href="#cita"
-      class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
-    >
-      Agendar cita
-    </a>
+    <div class="flex items-center gap-1">
+      <a
+        href="#cita"
+        class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+      >
+        Agendar cita
+      </a>
+
+      <button
+        type="button"
+        id="menu-toggle"
+        class="group flex size-11 items-center justify-center rounded-full text-ink md:hidden"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+      >
+        <svg
+          class="size-6 group-aria-expanded:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg
+          class="hidden size-6 group-aria-expanded:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
   </div>
+
+  <nav id="menu-movil" class="hidden border-t border-black/5 md:hidden" aria-label="Navegación">
+    <ul class="mx-auto flex max-w-[1152px] flex-col px-6 py-2">
+      {links.map((link) => (
+        <li>
+          <a href={link.href} class="block py-3 text-ink-soft">{link.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('menu-movil');
+
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+
+  toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+</script>

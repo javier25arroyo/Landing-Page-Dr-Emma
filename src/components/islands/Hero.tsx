@@ -18,7 +18,7 @@ const fadeUp = {
 export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
-      <div className="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 px-6 py-24 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
         <div>
           <motion.p
             initial="hidden"
@@ -36,7 +36,7 @@ export default function Hero() {
             animate="show"
             custom={0.1}
             variants={fadeUp}
-            className="mt-5 font-display text-5xl leading-tight font-light text-ink lg:text-7xl lg:leading-[1.05]"
+            className="mt-5 font-display text-4xl leading-tight font-light text-ink sm:text-5xl lg:text-7xl lg:leading-[1.05]"
           >
             Tu sonrisa,
             <br />
