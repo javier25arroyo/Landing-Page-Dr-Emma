@@ -1,0 +1,49 @@
+---
+const credentials = [
+  { title: 'Estética', label: 'Especialidad' },
+  { title: 'UNAM', label: 'Formación' },
+  { title: 'Colegiada', label: 'Certificación' },
+];
+---
+
+<section id="la-dra" class="reveal px-6 py-24">
+  <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-14 lg:grid-cols-2">
+    <div class="relative">
+      <div class="overflow-hidden rounded-[32px] bg-sage/30">
+        <img
+          src="/assets/images/dra-emmanuela-mata.png"
+          alt="Dra. Emmanuela Mata"
+          class="aspect-[472/500] w-full object-cover"
+        />
+      </div>
+      <p class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-script text-6xl text-sage">
+        Emmanuela
+      </p>
+    </div>
+
+    <div>
+      <p class="text-sm tracking-[3.5px] text-sage-dark uppercase">Conoce a la Dra.</p>
+      <h2 class="mt-3 font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
+        Cercanía, precisión y cero juicios
+      </h2>
+      <p class="mt-6 text-lg leading-relaxed text-ink-soft">
+        Soy Emmanuela Mata, cirujana dentista con más de doce años acompañando a personas que
+        —como muchas— llegaban con miedo o vergüenza. Mi forma de trabajar es simple: explicar
+        todo con claridad, respetar tus tiempos y tratarte como me gustaría que me trataran a mí.
+      </p>
+      <p class="mt-4 text-ink-soft">
+        Me especialicé en odontología estética y rehabilitación para devolver funciones sin perder
+        lo natural de cada sonrisa.
+      </p>
+
+      <div class="mt-8 grid grid-cols-3 gap-6 border-t border-black/10 pt-8">
+        {credentials.map((item) => (
+          <div>
+            <p class="font-display text-xl text-ink">{item.title}</p>
+            <p class="text-sm text-ink-soft">{item.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

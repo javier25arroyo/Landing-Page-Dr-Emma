@@ -1,0 +1,39 @@
+---
+const features = [
+  'Esterilización con protocolos certificados',
+  'Tecnología de imagen digital de baja radiación',
+  'Atención personalizada, un paciente a la vez',
+];
+---
+
+<section id="clinica" class="reveal bg-sage px-6 py-20">
+  <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+    <div class="h-[380px] overflow-hidden rounded-[32px]">
+      <img
+        src="/assets/images/interior-consultorio.png"
+        alt="Interior sereno del consultorio dental"
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <div>
+      <img src="/assets/icon/logo-01.png" alt="" class="h-20 w-auto" />
+      <h2 class="mt-8 font-display text-4xl leading-tight font-light text-cream lg:text-5xl">
+        Un espacio hecho para respirar tranquilo
+      </h2>
+      <p class="mt-5 max-w-md text-cream/85">
+        Diseñamos cada rincón del consultorio para que se sienta más cercano a un refugio que a
+        una clínica: luz cálida, aromas suaves y tiempos de consulta sin prisa.
+      </p>
+
+      <ul class="mt-8 space-y-3">
+        {features.map((feature) => (
+          <li class="flex items-start gap-3">
+            <span class="mt-2 size-1.5 shrink-0 rounded-full bg-cream" />
+            <span class="text-cream/90">{feature}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

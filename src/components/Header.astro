@@ -1,0 +1,32 @@
+---
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#clinica', label: 'Clínica' },
+  { href: '#la-dra', label: 'La Dra.' },
+  { href: '#testimonios', label: 'Testimonios' },
+  { href: '#preguntas', label: 'Preguntas' },
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-black/5 bg-cream/85 backdrop-blur">
+  <div class="mx-auto flex max-w-[1152px] items-center justify-between px-6 py-4">
+    <a href="#top" class="flex items-center">
+      <img src="/assets/icon/logo-02.png" alt="Dra. Emmanuela Mata" class="h-11 w-auto" />
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex">
+      {links.map((link) => (
+        <a href={link.href} class="text-sm text-ink-soft transition-colors hover:text-ink">
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <a
+      href="#cita"
+      class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+    >
+      Agendar cita
+    </a>
+  </div>
+</header>

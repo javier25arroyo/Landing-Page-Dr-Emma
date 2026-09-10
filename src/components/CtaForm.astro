@@ -1,0 +1,99 @@
+---
+const services = [
+  'Odontología estética',
+  'Ortodoncia invisible',
+  'Implantes dentales',
+  'Odontología general',
+  'Endodoncia',
+  'Cirugía terceras molares',
+];
+---
+
+<section id="cita" class="reveal px-6 pb-24">
+  <div class="mx-auto max-w-[1152px] rounded-[40px] bg-sage p-8 lg:p-14">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <h2 class="font-display text-4xl leading-tight font-light text-cream lg:text-5xl">
+          Reserva tu valoración <span class="font-script">sin costo</span>
+        </h2>
+        <p class="mt-5 max-w-sm text-cream/85">
+          Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto
+          para ti.
+        </p>
+
+        <div class="mt-10 space-y-6">
+          <div>
+            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">WhatsApp</p>
+            <p class="mt-1 text-lg text-cream/90">8708-5037</p>
+          </div>
+          <div>
+            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Dirección</p>
+            <p class="mt-1 text-lg text-cream/90">
+              500 mts N de la Basílica de Los Ángeles, calle a San Blas
+            </p>
+          </div>
+          <div>
+            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Horario</p>
+            <p class="mt-1 text-lg text-cream/90">Lun – Vie · 9:00 – 18:00</p>
+            <p class="text-lg text-cream/90">Sáb · 9:00 – 12:00</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="rounded-3xl bg-cream p-7">
+        <label class="block">
+          <span class="text-sm text-ink-soft">Nombre completo</span>
+          <input
+            type="text"
+            name="nombre"
+            required
+            placeholder="Tu nombre"
+            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+          />
+        </label>
+
+        <div class="mt-4 grid grid-cols-2 gap-4">
+          <label class="block">
+            <span class="text-sm text-ink-soft">Teléfono</span>
+            <input
+              type="tel"
+              name="telefono"
+              required
+              placeholder="55 0000 0000"
+              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+            />
+          </label>
+
+          <label class="block">
+            <span class="text-sm text-ink-soft">Servicio</span>
+            <select
+              name="servicio"
+              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink focus:border-sage focus:outline-none"
+            >
+              {services.map((service) => (
+                <option value={service}>{service}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <label class="mt-4 block">
+          <span class="text-sm text-ink-soft">Mensaje</span>
+          <textarea
+            name="mensaje"
+            rows={3}
+            placeholder="Cuéntanos brevemente qué necesitas"
+            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+          ></textarea>
+        </label>
+
+        <button
+          type="submit"
+          class="mt-5 w-full rounded-full bg-sage py-3.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+        >
+          Solicitar mi cita
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

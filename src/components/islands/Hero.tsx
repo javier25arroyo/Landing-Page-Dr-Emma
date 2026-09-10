@@ -1,0 +1,117 @@
+import { motion } from 'motion/react';
+
+const stats = [
+  { value: '12+', label: 'Años de experiencia' },
+  { value: '3,400', label: 'Sonrisas atendidas' },
+  { value: '4.9', label: 'Calificación promedio' },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  show: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, delay, ease: 'easeOut' },
+  }),
+};
+
+export default function Hero() {
+  return (
+    <section id="top" className="relative overflow-hidden">
+      <div className="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 px-6 py-24 lg:grid-cols-2">
+        <div>
+          <motion.p
+            initial="hidden"
+            animate="show"
+            custom={0}
+            variants={fadeUp}
+            className="flex items-center gap-3 text-sm tracking-[3.5px] text-sage-dark uppercase"
+          >
+            <span className="h-px w-8 bg-sage" />
+            Odontología de confianza
+          </motion.p>
+
+          <motion.h1
+            initial="hidden"
+            animate="show"
+            custom={0.1}
+            variants={fadeUp}
+            className="mt-5 font-display text-5xl leading-tight font-light text-ink lg:text-7xl lg:leading-[1.05]"
+          >
+            Tu sonrisa,
+            <br />
+            cuidada con <span className="font-script text-sage-dark">calma</span>
+          </motion.h1>
+
+          <motion.p
+            initial="hidden"
+            animate="show"
+            custom={0.2}
+            variants={fadeUp}
+            className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft"
+          >
+            En el consultorio de la Dra. Emmanuela Mata cada tratamiento empieza por escucharte.
+            Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al
+            dentista.
+          </motion.p>
+
+          <motion.div
+            initial="hidden"
+            animate="show"
+            custom={0.3}
+            variants={fadeUp}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <a
+              href="#cita"
+              className="rounded-full bg-sage px-7 py-3.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+            >
+              Agenda tu valoración
+            </a>
+            <a
+              href="#servicios"
+              className="rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5"
+            >
+              Ver servicios
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            animate="show"
+            custom={0.4}
+            variants={fadeUp}
+            className="mt-12 flex flex-wrap gap-10"
+          >
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <p className="font-display text-3xl text-sage-dark">{stat.value}</p>
+                <p className="mt-1 text-xs tracking-[0.3px] text-ink-soft uppercase">
+                  {stat.label}
+                </p>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, delay: 0.2, ease: 'easeOut' }}
+          className="relative"
+        >
+          <div className="absolute -top-6 right-10 h-40 w-40 rounded-full bg-sage/30 blur-3xl" />
+          <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20" />
+
+          <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-black/5 bg-cream px-5 py-4 shadow-lg shadow-black/10">
+            <img src="/assets/icon/logo-02.png" alt="" className="h-10 w-10 object-contain" />
+            <div>
+              <p className="text-sm font-medium text-ink">Dra. Emmanuela Mata</p>
+              <p className="text-sm text-ink-soft">Cirujana dentista · Céd. Prof.</p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
