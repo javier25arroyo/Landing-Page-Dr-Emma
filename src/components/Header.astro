@@ -35,39 +35,66 @@ const links = [
       <button
         type="button"
         id="menu-toggle"
-        class="group flex size-11 items-center justify-center rounded-full text-ink md:hidden"
+        class="group relative flex size-11 items-center justify-center rounded-full text-ink md:hidden"
         aria-expanded="false"
         aria-controls="menu-movil"
         aria-label="Abrir menú"
       >
-        <ListIcon weight="thin" size={28} className="group-aria-expanded:hidden" aria-hidden="true" />
-        <XIcon weight="thin" size={28} className="hidden group-aria-expanded:block" aria-hidden="true" />
+        <ListIcon
+          weight="thin"
+          size={28}
+          className="absolute transition-[rotate,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded:rotate-45 group-aria-expanded:opacity-0 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
+        <XIcon
+          weight="thin"
+          size={28}
+          className="absolute -rotate-45 opacity-0 transition-[rotate,opacity] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-expanded:rotate-0 group-aria-expanded:opacity-100 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
       </button>
     </div>
   </div>
 
-  <nav id="menu-movil" class="hidden border-t border-black/5 md:hidden" aria-label="Navegación">
-    <ul class="mx-auto flex max-w-[1152px] flex-col px-6 py-2">
-      {links.map((link) => (
-        <li>
-          <a href={link.href} class="block py-3 text-ink-soft">{link.label}</a>
-        </li>
-      ))}
-    </ul>
+  <nav
+    id="menu-movil"
+    class="grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden"
+    style="grid-template-rows: 0fr"
+    aria-label="Navegación"
+    inert
+  >
+    <div
+      id="menu-movil-inner"
+      class="min-h-0 border-t border-transparent transition-colors duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+    >
+      <ul class="mx-auto flex max-w-[1152px] flex-col px-6 py-2">
+        {links.map((link) => (
+          <li>
+            <a href={link.href} class="block py-3 text-ink-soft">{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </nav>
 </header>
 
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('menu-movil');
+  const menuInner = document.getElementById('menu-movil-inner');
 
   const setOpen = (open: boolean) => {
-    menu?.classList.toggle('hidden', !open);
+    if (menu) {
+      menu.style.gridTemplateRows = open ? '1fr' : '0fr';
+      menu.toggleAttribute('inert', !open);
+    }
+    menuInner?.classList.toggle('border-black/5', open);
+    menuInner?.classList.toggle('border-transparent', !open);
     toggle?.setAttribute('aria-expanded', String(open));
     toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
   };
 
-  toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   menu?.addEventListener('click', (event) => {
     if ((event.target as Element).closest('a')) setOpen(false);
   });

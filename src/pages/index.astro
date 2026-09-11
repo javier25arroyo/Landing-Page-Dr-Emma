@@ -28,13 +28,16 @@ import Footer from '../components/Footer.astro';
 </Layout>
 
 <script>
+  // Reveal each section every time it re-enters the viewport, from whichever
+  // edge scroll direction puts it on: rect.top < 0 means it's coming back
+  // into view from above (scrolling up), so it should settle downward;
+  // rect.top >= 0 means it's arriving from below (scrolling down).
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
+        const el = entry.target;
+        el.classList.toggle('reveal-up', entry.boundingClientRect.top < 0);
+        el.classList.toggle('is-visible', entry.isIntersecting);
       }
     },
     { threshold: 0.15 },
