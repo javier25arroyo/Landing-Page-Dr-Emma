@@ -1,4 +1,6 @@
 ---
+import { CaretDownIcon, ClockIcon, MapPinIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
+
 const services = [
   'Odontología estética',
   'Ortodoncia invisible',
@@ -22,20 +24,29 @@ const services = [
         </p>
 
         <div class="mt-10 space-y-6">
-          <div>
-            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">WhatsApp</p>
-            <p class="mt-1 text-lg text-cream/90">8708-5037</p>
+          <div class="flex gap-4">
+            <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <div>
+              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">WhatsApp</p>
+              <p class="mt-1 text-lg text-cream/90">8708-5037</p>
+            </div>
           </div>
-          <div>
-            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Dirección</p>
-            <p class="mt-1 text-lg text-cream/90">
-              500 mts N de la Basílica de Los Ángeles, calle a San Blas
-            </p>
+          <div class="flex gap-4">
+            <MapPinIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <div>
+              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Dirección</p>
+              <p class="mt-1 text-lg text-cream/90">
+                500 mts N de la Basílica de Los Ángeles, calle a San Blas
+              </p>
+            </div>
           </div>
-          <div>
-            <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Horario</p>
-            <p class="mt-1 text-lg text-cream/90">Lun – Vie · 9:00 – 18:00</p>
-            <p class="text-lg text-cream/90">Sáb · 9:00 – 12:00</p>
+          <div class="flex gap-4">
+            <ClockIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <div>
+              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Horario</p>
+              <p class="mt-1 text-lg text-cream/90">Lun – Vie · 9:00 – 18:00</p>
+              <p class="text-lg text-cream/90">Sáb · 9:00 – 12:00</p>
+            </div>
           </div>
         </div>
       </div>
@@ -66,14 +77,22 @@ const services = [
 
           <label class="block">
             <span class="text-sm text-ink-soft">Servicio</span>
-            <select
-              name="servicio"
-              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink focus:border-sage focus:outline-none"
-            >
-              {services.map((service) => (
-                <option value={service}>{service}</option>
-              ))}
-            </select>
+            <span class="relative mt-1.5 block">
+              <select
+                name="servicio"
+                class="w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-ink focus:border-sage focus:outline-none"
+              >
+                {services.map((service) => (
+                  <option value={service}>{service}</option>
+                ))}
+              </select>
+              <CaretDownIcon
+                weight="thin"
+                size={18}
+                className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink-soft"
+                aria-hidden="true"
+              />
+            </span>
           </label>
         </div>
 

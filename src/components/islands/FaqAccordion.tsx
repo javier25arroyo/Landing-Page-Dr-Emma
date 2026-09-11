@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react';
 
 const faqs = [
   {
@@ -33,7 +34,13 @@ export default function FaqAccordion() {
               aria-expanded={isOpen}
             >
               <span className="font-display text-xl font-light text-ink">{faq.question}</span>
-              <span className="text-2xl text-sage-dark">{isOpen ? '−' : '+'}</span>
+              <span className="ml-4 shrink-0 text-sage-dark">
+                {isOpen ? (
+                  <MinusIcon weight="thin" size={24} aria-hidden="true" />
+                ) : (
+                  <PlusIcon weight="thin" size={24} aria-hidden="true" />
+                )}
+              </span>
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (

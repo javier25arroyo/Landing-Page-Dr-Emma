@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'motion/react';
+import { ArrowsHorizontalIcon } from '@phosphor-icons/react';
 
 export default function BeforeAfterSlider() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -71,7 +72,7 @@ export default function BeforeAfterSlider() {
           whileTap={{ scale: 1.1 }}
           className="absolute flex size-11 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 md:size-10"
         >
-          <img src="/assets/icons/slider-handle.svg" alt="" className="size-5" />
+          <ArrowsHorizontalIcon weight="thin" size={22} className="text-cream" aria-hidden="true" />
         </motion.div>
       </div>
     </div>
