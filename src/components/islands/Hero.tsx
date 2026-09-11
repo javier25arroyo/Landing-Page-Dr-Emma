@@ -101,7 +101,16 @@ export default function Hero() {
           className="relative"
         >
           <div className="absolute -top-6 right-10 h-40 w-40 rounded-full bg-sage/30 blur-3xl" />
-          <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20" />
+          <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20">
+            <img
+              src="/assets/fotos/main.webp"
+              alt="Dra. Emmanuela Mata"
+              width={1087}
+              height={1447}
+              fetchPriority="high"
+              className="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
+            />
+          </div>
 
           <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-black/5 bg-cream px-5 py-4 shadow-lg shadow-black/10">
             <img src="/assets/icon/logo-02.png" alt="" className="h-10 w-10 object-contain" />
