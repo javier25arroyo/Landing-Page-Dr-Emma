@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 
 const stats = [
   { value: '12+', label: 'Años de experiencia' },
@@ -17,6 +17,7 @@ const fadeUp = {
 
 export default function Hero() {
   return (
+    <MotionConfig reducedMotion="user">
     <section id="top" className="relative overflow-hidden">
       <div className="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:py-24">
         <div>
@@ -64,7 +65,7 @@ export default function Hero() {
           >
             <a
               href="#cita"
-              className="rounded-full bg-sage px-7 py-3.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+              className="rounded-full bg-sage px-7 py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
             >
               Agenda tu valoración
             </a>
@@ -122,5 +123,6 @@ export default function Hero() {
         </motion.div>
       </div>
     </section>
+    </MotionConfig>
   );
 }

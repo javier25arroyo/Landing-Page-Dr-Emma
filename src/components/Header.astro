@@ -16,7 +16,7 @@ const links = [
       <img src="/assets/icon/logo-02.png" alt="Dra. Emmanuela Mata" class="h-11 w-auto" />
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex">
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
       {links.map((link) => (
         <a href={link.href} class="text-sm text-ink-soft transition-colors hover:text-ink">
           {link.label}
@@ -27,7 +27,7 @@ const links = [
     <div class="flex items-center gap-1">
       <a
         href="#cita"
-        class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+        class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
       >
         Agendar cita
       </a>
@@ -60,7 +60,7 @@ const links = [
     id="menu-movil"
     class="grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden"
     style="grid-template-rows: 0fr"
-    aria-label="Navegación"
+    aria-label="Menú móvil"
     inert
   >
     <div

@@ -15,37 +15,37 @@ const services = [
   <div class="mx-auto max-w-[1152px] rounded-[40px] bg-sage p-6 sm:p-8 lg:p-14">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
-        <h2 class="font-display text-4xl leading-tight font-light text-cream lg:text-5xl">
+        <h2 class="font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
           Reserva tu valoración <span class="font-script">sin costo</span>
         </h2>
-        <p class="mt-5 max-w-sm text-cream/85">
+        <p class="mt-5 max-w-sm text-ink">
           Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto
           para ti.
         </p>
 
         <div class="mt-10 space-y-6">
           <div class="flex gap-4">
-            <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">WhatsApp</p>
-              <p class="mt-1 text-lg text-cream/90">8708-5037</p>
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">WhatsApp</p>
+              <p class="mt-1 text-lg text-ink">8708-5037</p>
             </div>
           </div>
           <div class="flex gap-4">
-            <MapPinIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <MapPinIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Dirección</p>
-              <p class="mt-1 text-lg text-cream/90">
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">Dirección</p>
+              <p class="mt-1 text-lg text-ink">
                 500 mts N de la Basílica de Los Ángeles, calle a San Blas
               </p>
             </div>
           </div>
           <div class="flex gap-4">
-            <ClockIcon weight="thin" size={28} className="shrink-0 text-cream" aria-hidden="true" />
+            <ClockIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-cream/60 uppercase">Horario</p>
-              <p class="mt-1 text-lg text-cream/90">Lun – Vie · 9:00 – 18:00</p>
-              <p class="text-lg text-cream/90">Sáb · 9:00 – 12:00</p>
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">Horario</p>
+              <p class="mt-1 text-lg text-ink">Lun – Vie · 9:00 – 18:00</p>
+              <p class="text-lg text-ink">Sáb · 9:00 – 12:00</p>
             </div>
           </div>
         </div>
@@ -59,7 +59,7 @@ const services = [
             name="nombre"
             required
             placeholder="Tu nombre"
-            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
           />
         </label>
 
@@ -71,7 +71,7 @@ const services = [
               name="telefono"
               required
               placeholder="55 0000 0000"
-              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
             />
           </label>
 
@@ -80,7 +80,7 @@ const services = [
             <span class="relative mt-1.5 block">
               <select
                 name="servicio"
-                class="w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-ink focus:border-sage focus:outline-none"
+                class="w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-ink focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
               >
                 {services.map((service) => (
                   <option value={service}>{service}</option>
@@ -102,13 +102,13 @@ const services = [
             name="mensaje"
             rows={3}
             placeholder="Cuéntanos brevemente qué necesitas"
-            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus:outline-none"
+            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
           ></textarea>
         </label>
 
         <button
           type="submit"
-          class="mt-5 w-full rounded-full bg-sage py-3.5 text-sm font-medium text-cream transition-opacity hover:opacity-90"
+          class="mt-5 w-full rounded-full bg-sage py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
         >
           Solicitar mi cita
         </button>

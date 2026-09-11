@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import { ArrowsHorizontalIcon } from '@phosphor-icons/react';
 
 export default function BeforeAfterSlider() {
@@ -30,51 +30,78 @@ export default function BeforeAfterSlider() {
     dragging.current = false;
   };
 
-  return (
-    <div
-      ref={containerRef}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerUp}
-      className="relative aspect-[848/565] w-full touch-none overflow-hidden rounded-[32px] select-none"
-    >
-      <img
-        src="/assets/images/before-after-slider.png"
-        alt="Sonrisa después del tratamiento"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover"
-        draggable={false}
-      />
-      <div className="absolute top-4 right-4 rounded-full bg-sage px-3 py-1 text-xs font-medium tracking-[1.2px] text-cream uppercase">
-        Después
-      </div>
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    const step = e.shiftKey ? 10 : 5;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+      setPosition((p) => Math.max(0, p - step));
+      e.preventDefault();
+    } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+      setPosition((p) => Math.min(100, p + step));
+      e.preventDefault();
+    } else if (e.key === 'Home') {
+      setPosition(0);
+      e.preventDefault();
+    } else if (e.key === 'End') {
+      setPosition(100);
+      e.preventDefault();
+    }
+  };
 
+  return (
+    <MotionConfig reducedMotion="user">
       <div
-        className="absolute inset-0 overflow-hidden"
-        style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+        ref={containerRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        className="relative aspect-[848/565] w-full touch-none overflow-hidden rounded-[32px] select-none"
       >
         <img
-          src="/assets/images/sonrisa-antes.png"
-          alt="Sonrisa antes del tratamiento"
+          src="/assets/images/before-after-slider.png"
+          alt="Sonrisa después del tratamiento"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
-        <div className="absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium tracking-[1.2px] text-cream uppercase">
-          Antes
+        <div className="absolute top-4 right-4 rounded-full bg-sage px-3 py-1 text-xs font-medium tracking-[1.2px] text-ink uppercase">
+          Después
+        </div>
+
+        <div
+          className="absolute inset-0 overflow-hidden"
+          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+        >
+          <img
+            src="/assets/images/sonrisa-antes.png"
+            alt="Sonrisa antes del tratamiento"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            draggable={false}
+          />
+          <div className="absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium tracking-[1.2px] text-cream uppercase">
+            Antes
+          </div>
+        </div>
+
+        <div
+          className="absolute inset-y-0 flex items-center justify-center"
+          style={{ left: `${position}%` }}
+        >
+          <div className="h-full w-0.5 bg-cream/80 shadow-[0_1px_3px_rgba(0,0,0,0.1)]" />
+          <motion.div
+            whileTap={{ scale: 1.1 }}
+            role="slider"
+            tabIndex={0}
+            aria-label="Comparar antes y después"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(position)}
+            aria-valuetext={`${Math.round(position)}%`}
+            onKeyDown={handleKeyDown}
+            className="absolute flex size-11 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 outline-offset-4 focus-visible:outline-2 focus-visible:outline-ink md:size-10"
+          >
+            <ArrowsHorizontalIcon weight="thin" size={22} className="text-ink" aria-hidden="true" />
+          </motion.div>
         </div>
       </div>
-
-      <div
-        className="absolute inset-y-0 flex items-center justify-center"
-        style={{ left: `${position}%` }}
-      >
-        <div className="h-full w-0.5 bg-cream/80 shadow-[0_1px_3px_rgba(0,0,0,0.1)]" />
-        <motion.div
-          whileTap={{ scale: 1.1 }}
-          className="absolute flex size-11 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 md:size-10"
-        >
-          <ArrowsHorizontalIcon weight="thin" size={22} className="text-cream" aria-hidden="true" />
-        </motion.div>
-      </div>
-    </div>
+    </MotionConfig>
   );
 }
