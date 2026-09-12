@@ -6,6 +6,8 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://javier25arroyo.github.io',
+  base: '/Landing-Page-Dr-Emma/',
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()]

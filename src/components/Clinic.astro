@@ -10,14 +10,14 @@ const features = [
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
     <div class="h-[380px] overflow-hidden rounded-[32px]">
       <img
-        src="/assets/images/interior-consultorio.png"
+        src={`${import.meta.env.BASE_URL}assets/images/interior-consultorio.png`}
         alt="Interior sereno del consultorio dental"
         class="h-full w-full object-cover"
       />
     </div>
 
     <div>
-      <img src="/assets/icon/logo-01.png" alt="" class="h-20 w-auto" />
+      <img src={`${import.meta.env.BASE_URL}assets/icon/logo-01.png`} alt="" class="h-20 w-auto" />
       <h2 class="mt-8 font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
         Un espacio hecho para respirar tranquilo
       </h2>

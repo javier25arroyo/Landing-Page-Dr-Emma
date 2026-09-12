@@ -57,7 +57,7 @@ export default function BeforeAfterSlider() {
         className="relative aspect-[848/565] w-full touch-none overflow-hidden rounded-[32px] select-none"
       >
         <img
-          src="/assets/images/before-after-slider.png"
+          src={`${import.meta.env.BASE_URL}assets/images/before-after-slider.png`}
           alt="Sonrisa después del tratamiento"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           draggable={false}
@@ -71,7 +71,7 @@ export default function BeforeAfterSlider() {
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           <img
-            src="/assets/images/sonrisa-antes.png"
+            src={`${import.meta.env.BASE_URL}assets/images/sonrisa-antes.png`}
             alt="Sonrisa antes del tratamiento"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             draggable={false}
