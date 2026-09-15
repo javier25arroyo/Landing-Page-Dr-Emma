@@ -1,8 +1,14 @@
 import { useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { ArrowsHorizontalIcon } from '@phosphor-icons/react';
+import { useTranslations, type Locale } from '../../i18n/utils';
 
-export default function BeforeAfterSlider() {
+interface Props {
+  lang: Locale;
+}
+
+export default function BeforeAfterSlider({ lang }: Props) {
+  const t = useTranslations(lang);
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(50);
   const dragging = useRef(false);
@@ -58,12 +64,12 @@ export default function BeforeAfterSlider() {
       >
         <img
           src={`${import.meta.env.BASE_URL}assets/images/before-after-slider.png`}
-          alt="Sonrisa después del tratamiento"
+          alt={t.beforeAfter.altAfter}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
         <div className="absolute top-4 right-4 rounded-full bg-sage px-3 py-1 text-xs font-medium tracking-[1.2px] text-ink uppercase">
-          Después
+          {t.beforeAfter.badgeAfter}
         </div>
 
         <div
@@ -72,12 +78,12 @@ export default function BeforeAfterSlider() {
         >
           <img
             src={`${import.meta.env.BASE_URL}assets/images/sonrisa-antes.png`}
-            alt="Sonrisa antes del tratamiento"
+            alt={t.beforeAfter.altBefore}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             draggable={false}
           />
           <div className="absolute top-4 left-4 rounded-full bg-ink/70 px-3 py-1 text-xs font-medium tracking-[1.2px] text-cream uppercase">
-            Antes
+            {t.beforeAfter.badgeBefore}
           </div>
         </div>
 
@@ -90,7 +96,7 @@ export default function BeforeAfterSlider() {
             whileTap={{ scale: 1.1 }}
             role="slider"
             tabIndex={0}
-            aria-label="Comparar antes y después"
+            aria-label={t.beforeAfter.sliderAriaLabel}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(position)}

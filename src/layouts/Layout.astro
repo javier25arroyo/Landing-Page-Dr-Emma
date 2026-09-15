@@ -1,19 +1,27 @@
 ---
 import '../styles/global.css';
+import { useTranslations } from '../i18n/utils';
+import { getRelativeLocaleUrl } from '../i18n/routing';
 
 interface Props {
 	title?: string;
 	description?: string;
 }
 
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
+
 const {
-	title = 'Dra. Emmanuela Mata — Odontología de confianza',
-	description = 'Odontología estética, ortodoncia e implantes en un ambiente sereno. Agenda tu valoración sin costo con la Dra. Emmanuela Mata.',
+	title = t.layout.title,
+	description = t.layout.description,
 } = Astro.props;
+
+const esUrl = getRelativeLocaleUrl('es', '');
+const enUrl = getRelativeLocaleUrl('en', '');
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" href={`${import.meta.env.BASE_URL}favicon.ico`} sizes="16x16 32x32 48x48" />
@@ -22,6 +30,9 @@ const {
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
+		<link rel="alternate" hreflang="es" href={esUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="x-default" href={esUrl} />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -37,8 +48,18 @@ const {
 			href="#main"
 			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-medium focus:text-cream"
 		>
-			Saltar al contenido
+			{t.layout.skipToContent}
 		</a>
 		<slot />
+		{locale === 'es' && (
+			<script define:vars={{ enUrl }}>
+				if (!localStorage.getItem('lang-redirect-done')) {
+					localStorage.setItem('lang-redirect-done', '1');
+					if (navigator.language?.toLowerCase().startsWith('en')) {
+						location.replace(enUrl + location.hash);
+					}
+				}
+			</script>
+		)}
 	</body>
 </html>

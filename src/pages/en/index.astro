@@ -1,0 +1,43 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/islands/Hero';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import Services from '../../components/Services.astro';
+import Clinic from '../../components/Clinic.astro';
+import About from '../../components/About.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import Faq from '../../components/Faq.astro';
+import CtaForm from '../../components/CtaForm.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Layout>
+  <Header />
+  <main id="main">
+    <Hero client:load lang={Astro.currentLocale ?? 'es'} />
+    <BeforeAfter />
+    <Services />
+    <Clinic />
+    <About />
+    <Testimonials />
+    <Faq />
+    <CtaForm />
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const el = entry.target;
+        el.classList.toggle('reveal-up', entry.boundingClientRect.top < 0);
+        el.classList.toggle('is-visible', entry.isIntersecting);
+      }
+    },
+    { threshold: 0.15 },
+  );
+
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+</script>

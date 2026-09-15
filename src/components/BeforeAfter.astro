@@ -1,19 +1,23 @@
 ---
 import BeforeAfterSlider from './islands/BeforeAfterSlider';
+import { useTranslations } from '../i18n/utils';
+
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
 ---
 
 <section class="reveal flex flex-col items-center px-6 pb-14 lg:pb-20">
   <div class="w-full max-w-[896px]">
-    <p class="text-center text-sm tracking-[3.5px] text-sage-dark uppercase">Resultados</p>
+    <p class="text-center text-sm tracking-[3.5px] text-sage-dark uppercase">{t.beforeAfter.eyebrow}</p>
     <h2 class="mt-3 text-center font-display text-4xl font-light text-ink lg:text-5xl">
-      El antes y el <span class="font-script text-sage-dark">después</span>
+      {t.beforeAfter.titlePre} <span class="font-script text-sage-dark">{t.beforeAfter.titleScript}</span>
     </h2>
     <p class="mx-auto mt-4 max-w-sm text-center text-ink-soft">
-      Arrastra el divisor para comparar. Cada sonrisa cuenta su propia historia de transformación.
+      {t.beforeAfter.paragraph}
     </p>
 
     <div class="mt-10">
-      <BeforeAfterSlider client:visible />
+      <BeforeAfterSlider client:visible lang={locale} />
     </div>
   </div>
 </section>
