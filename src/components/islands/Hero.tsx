@@ -1,10 +1,9 @@
 import { motion, MotionConfig } from 'motion/react';
+import { useTranslations, type Locale } from '../../i18n/utils';
 
-const stats = [
-  { value: '12+', label: 'Años de experiencia' },
-  { value: '3,400', label: 'Sonrisas atendidas' },
-  { value: '4.9', label: 'Calificación promedio' },
-];
+interface Props {
+  lang: Locale;
+}
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -15,7 +14,14 @@ const fadeUp = {
   }),
 };
 
-export default function Hero() {
+export default function Hero({ lang }: Props) {
+  const t = useTranslations(lang);
+  const stats = [
+    { value: t.hero.statYearsValue, label: t.hero.statYearsLabel },
+    { value: t.hero.statSmilesValue, label: t.hero.statSmilesLabel },
+    { value: t.hero.statRatingValue, label: t.hero.statRatingLabel },
+  ];
+
   return (
     <MotionConfig reducedMotion="user">
     <section id="top" className="relative overflow-hidden">
@@ -29,7 +35,7 @@ export default function Hero() {
             className="flex items-center gap-3 text-sm tracking-[3.5px] text-sage-dark uppercase"
           >
             <span className="h-px w-8 bg-sage" />
-            Odontología de confianza
+            {t.hero.eyebrow}
           </motion.p>
 
           <motion.h1
@@ -39,9 +45,9 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-5 font-display text-4xl leading-tight font-light text-ink sm:text-5xl lg:text-7xl lg:leading-[1.05]"
           >
-            Tu sonrisa,
+            {t.hero.titleLine1}
             <br />
-            cuidada con <span className="font-script text-sage-dark">calma</span>
+            {t.hero.titleLine2Pre} <span className="font-script text-sage-dark">{t.hero.titleLine2Script}</span>
           </motion.h1>
 
           <motion.p
@@ -51,9 +57,7 @@ export default function Hero() {
             variants={fadeUp}
             className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft"
           >
-            En el consultorio de la Dra. Emmanuela Mata cada tratamiento empieza por escucharte.
-            Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al
-            dentista.
+            {t.hero.paragraph}
           </motion.p>
 
           <motion.div
@@ -67,13 +71,13 @@ export default function Hero() {
               href="#cita"
               className="rounded-full bg-sage px-7 py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
             >
-              Agenda tu valoración
+              {t.hero.ctaPrimary}
             </a>
             <a
               href="#servicios"
               className="rounded-full border border-black/15 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5"
             >
-              Ver servicios
+              {t.hero.ctaSecondary}
             </a>
           </motion.div>
 
@@ -105,7 +109,7 @@ export default function Hero() {
           <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20">
             <img
               src={`${import.meta.env.BASE_URL}assets/fotos/main.webp`}
-              alt="Dra. Emmanuela Mata"
+              alt={t.hero.imageAlt}
               width={1087}
               height={1447}
               fetchPriority="high"
@@ -116,8 +120,8 @@ export default function Hero() {
           <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-black/5 bg-cream px-5 py-4 shadow-lg shadow-black/10">
             <img src={`${import.meta.env.BASE_URL}assets/icon/logo-02.png`} alt="" className="h-10 w-10 object-contain" />
             <div>
-              <p className="text-sm font-medium text-ink">Dra. Emmanuela Mata</p>
-              <p className="text-sm text-ink-soft">Cirujana dentista · Céd. Prof.</p>
+              <p className="text-sm font-medium text-ink">{t.hero.cardName}</p>
+              <p className="text-sm text-ink-soft">{t.hero.cardRole}</p>
             </div>
           </div>
         </motion.div>

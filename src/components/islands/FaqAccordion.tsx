@@ -1,31 +1,21 @@
 import { useId, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { MinusIcon, PlusIcon } from '@phosphor-icons/react';
+import { useTranslations, type Locale } from '../../i18n/utils';
 
-const faqs = [
-  {
-    question: '¿Cómo agendo mi primera cita?',
-    answer:
-      'Puedes escribirnos por WhatsApp o llenar el formulario de esta página. Confirmamos tu espacio el mismo día y agendamos una valoración inicial sin costo.',
-  },
-  {
-    question: '¿Trabajan con seguros dentales?',
-    answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
-  },
-  {
-    question: 'Agenda tu cita para valorarte',
-    answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
-  },
-];
+interface Props {
+  lang: Locale;
+}
 
-export default function FaqAccordion() {
+export default function FaqAccordion({ lang }: Props) {
+  const t = useTranslations(lang);
   const [open, setOpen] = useState(0);
   const uid = useId();
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="border-t border-b border-black/10">
-        {faqs.map((faq, index) => {
+        {t.faq.list.map((faq, index) => {
           const isOpen = open === index;
           const buttonId = `${uid}-button-${index}`;
           const panelId = `${uid}-panel-${index}`;

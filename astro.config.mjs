@@ -8,8 +8,15 @@ import react from '@astrojs/react';
 export default defineConfig({
   site: 'https://javier25arroyo.github.io',
   base: '/Landing-Page-Dr-Emma/',
+  i18n: {
+    locales: ['es', 'en'],
+    defaultLocale: 'es',
+    routing: {
+      prefixDefaultLocale: false,
+    },
+  },
   integrations: [react()],
   vite: {
-    plugins: [tailwindcss()]
-  }
+    plugins: [tailwindcss()],
+  },
 });

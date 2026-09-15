@@ -1,18 +1,22 @@
 ---
 import FaqAccordion from './islands/FaqAccordion';
+import { useTranslations } from '../i18n/utils';
+
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
 ---
 
 <section id="preguntas" class="reveal flex flex-col items-center px-6 py-16 lg:py-24">
   <div class="w-full max-w-[768px]">
     <p class="text-center text-sm tracking-[3.5px] text-sage-dark uppercase">
-      Preguntas frecuentes
+      {t.faq.eyebrow}
     </p>
     <h2 class="mt-3 text-center font-display text-4xl font-light text-ink">
-      Antes de tu primera visita
+      {t.faq.heading}
     </h2>
 
     <div class="mt-12">
-      <FaqAccordion client:visible />
+      <FaqAccordion client:visible lang={locale} />
     </div>
   </div>
 </section>

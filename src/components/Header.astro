@@ -1,12 +1,21 @@
 ---
 import { ListIcon, XIcon } from '@phosphor-icons/react/ssr';
+import { useTranslations } from '../i18n/utils';
+import { getRelativeLocaleUrl } from '../i18n/routing';
+
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
+const otherLocale = locale === 'es' ? 'en' : 'es';
+const otherLocaleUrl = getRelativeLocaleUrl(otherLocale, '');
+const otherLocaleLabel = locale === 'es' ? t.langSwitcher.enLabel : t.langSwitcher.esLabel;
+const otherLocaleAriaLabel = locale === 'es' ? t.langSwitcher.enAriaLabel : t.langSwitcher.esAriaLabel;
 
 const links = [
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#clinica', label: 'Clínica' },
-  { href: '#la-dra', label: 'La Especialista' },
-  { href: '#testimonios', label: 'Testimonios' },
-  { href: '#preguntas', label: 'Preguntas' },
+  { href: '#servicios', label: t.nav.services },
+  { href: '#clinica', label: t.nav.clinic },
+  { href: '#la-dra', label: t.nav.specialist },
+  { href: '#testimonios', label: t.nav.testimonials },
+  { href: '#preguntas', label: t.nav.faq },
 ];
 ---
 
@@ -16,12 +25,19 @@ const links = [
       <img src={`${import.meta.env.BASE_URL}assets/icon/logo-02.png`} alt="Dra. Emmanuela Mata" class="h-11 w-auto" />
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+    <nav class="hidden items-center gap-8 md:flex" aria-label={t.nav.mainNav}>
       {links.map((link) => (
         <a href={link.href} class="text-sm text-ink-soft transition-colors hover:text-ink">
           {link.label}
         </a>
       ))}
+      <a
+        href={otherLocaleUrl}
+        class="text-sm text-ink-soft transition-colors hover:text-ink"
+        aria-label={otherLocaleAriaLabel}
+      >
+        {otherLocaleLabel}
+      </a>
     </nav>
 
     <div class="flex items-center gap-1">
@@ -29,7 +45,7 @@ const links = [
         href="#cita"
         class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
       >
-        Agendar cita
+        {t.nav.bookCta}
       </a>
 
       <button
@@ -38,7 +54,9 @@ const links = [
         class="group relative flex size-11 items-center justify-center rounded-full text-ink md:hidden"
         aria-expanded="false"
         aria-controls="menu-movil"
-        aria-label="Abrir menú"
+        aria-label={t.nav.openMenu}
+        data-open-label={t.nav.openMenu}
+        data-close-label={t.nav.closeMenu}
       >
         <ListIcon
           weight="thin"
@@ -60,7 +78,7 @@ const links = [
     id="menu-movil"
     class="grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden"
     style="grid-template-rows: 0fr"
-    aria-label="Menú móvil"
+    aria-label={t.nav.mobileNav}
     inert
   >
     <div
@@ -73,6 +91,11 @@ const links = [
             <a href={link.href} class="block py-3 text-ink-soft">{link.label}</a>
           </li>
         ))}
+        <li>
+          <a href={otherLocaleUrl} class="block py-3 text-ink-soft" aria-label={otherLocaleAriaLabel}>
+            {otherLocaleLabel}
+          </a>
+        </li>
       </ul>
     </div>
   </nav>
@@ -91,7 +114,7 @@ const links = [
     menuInner?.classList.toggle('border-black/5', open);
     menuInner?.classList.toggle('border-transparent', !open);
     toggle?.setAttribute('aria-expanded', String(open));
-    toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    toggle?.setAttribute('aria-label', open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!);
   };
 
   toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));

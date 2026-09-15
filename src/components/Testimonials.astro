@@ -1,24 +1,26 @@
 ---
+import { useTranslations } from '../i18n/utils';
+
+const t = useTranslations(Astro.currentLocale);
 ---
 
 <section id="testimonios" class="reveal bg-sand px-6 py-16 lg:py-24">
   <div class="mx-auto flex max-w-[896px] flex-col items-center">
-    <h2 class="text-sm tracking-[3.5px] text-sage-dark uppercase">Testimonios</h2>
+    <h2 class="text-sm tracking-[3.5px] text-sage-dark uppercase">{t.testimonials.eyebrow}</h2>
 
     <blockquote class="mt-3 text-center font-display text-2xl leading-snug font-light text-ink sm:text-3xl lg:text-4xl">
-      “Siempre tuve pánico al dentista. Con la Dra. Emmanuela fue la primera vez que salí de una
-      consulta tranquila y sonriendo de verdad.”
+      {t.testimonials.quote}
     </blockquote>
 
     <div class="mt-8">
-      <p class="text-center font-medium text-ink">Valeria Cordero</p>
-      <p class="text-center text-sm text-ink-soft">Diseño de sonrisa</p>
+      <p class="text-center font-medium text-ink">{t.testimonials.name}</p>
+      <p class="text-center text-sm text-ink-soft">{t.testimonials.role}</p>
     </div>
 
     <div class="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
-      <span class="h-2.5 w-8 rounded-full bg-sage" />
-      <span class="size-2.5 rounded-full bg-sage/30" />
-      <span class="size-2.5 rounded-full bg-sage/30" />
+      <span class="h-2.5 w-8 rounded-full bg-sage"></span>
+      <span class="size-2.5 rounded-full bg-sage/30"></span>
+      <span class="size-2.5 rounded-full bg-sage/30"></span>
     </div>
   </div>
 </section>
