@@ -1,14 +1,9 @@
 ---
 import { CaretDownIcon, ClockIcon, MapPinIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
+import { useTranslations } from '../i18n/utils';
 
-const services = [
-  'Odontología estética',
-  'Ortodoncia invisible',
-  'Implantes dentales',
-  'Odontología general',
-  'Endodoncia',
-  'Cirugía terceras molares',
-];
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
 ---
 
 <section id="cita" class="reveal px-6 pb-16 lg:pb-24">
@@ -16,36 +11,35 @@ const services = [
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
         <h2 class="font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
-          Reserva tu valoración
+          {t.ctaForm.heading}
         </h2>
         <p class="mt-5 max-w-sm text-ink">
-          Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto
-          para ti.
+          {t.ctaForm.paragraph}
         </p>
 
         <div class="mt-10 space-y-6">
           <div class="flex gap-4">
             <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">WhatsApp</p>
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.whatsappLabel}</p>
               <p class="mt-1 text-lg text-ink">8708-5037</p>
             </div>
           </div>
           <div class="flex gap-4">
             <MapPinIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">Dirección</p>
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.addressLabel}</p>
               <p class="mt-1 text-lg text-ink">
-                500 mts N de la Basílica de Los Ángeles, calle a San Blas
+                {t.ctaForm.addressValue}
               </p>
             </div>
           </div>
           <div class="flex gap-4">
             <ClockIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">Horario</p>
-              <p class="mt-1 text-lg text-ink">Lun – Vie · 9:00 – 18:00</p>
-              <p class="text-lg text-ink">Sáb · 9:00 – 12:00</p>
+              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.hoursLabel}</p>
+              <p class="mt-1 text-lg text-ink">{t.ctaForm.hoursWeekday}</p>
+              <p class="text-lg text-ink">{t.ctaForm.hoursSaturday}</p>
             </div>
           </div>
         </div>
@@ -69,19 +63,19 @@ const services = [
         />
 
         <label class="block">
-          <span class="text-sm text-ink-soft">Nombre completo</span>
+          <span class="text-sm text-ink-soft">{t.ctaForm.fieldName}</span>
           <input
             type="text"
             name="nombre"
             required
-            placeholder="Tu nombre"
+            placeholder={t.ctaForm.fieldNamePlaceholder}
             class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
           />
         </label>
 
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label class="block">
-            <span class="text-sm text-ink-soft">Teléfono</span>
+            <span class="text-sm text-ink-soft">{t.ctaForm.fieldPhone}</span>
             <input
               type="tel"
               name="telefono"
@@ -92,14 +86,14 @@ const services = [
           </label>
 
           <label class="block">
-            <span class="text-sm text-ink-soft">Servicio</span>
+            <span class="text-sm text-ink-soft">{t.ctaForm.fieldService}</span>
             <span class="relative mt-1.5 block">
               <select
                 name="servicio"
                 class="w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-ink focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
               >
-                {services.map((service) => (
-                  <option value={service}>{service}</option>
+                {t.ctaForm.services.map((service) => (
+                  <option value={service.value}>{service.label}</option>
                 ))}
               </select>
               <CaretDownIcon
@@ -113,11 +107,11 @@ const services = [
         </div>
 
         <label class="mt-4 block">
-          <span class="text-sm text-ink-soft">Mensaje</span>
+          <span class="text-sm text-ink-soft">{t.ctaForm.fieldMessage}</span>
           <textarea
             name="mensaje"
             rows={3}
-            placeholder="Cuéntanos brevemente qué necesitas"
+            placeholder={t.ctaForm.fieldMessagePlaceholder}
             class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
           ></textarea>
         </label>
@@ -126,7 +120,7 @@ const services = [
           type="submit"
           class="mt-5 w-full rounded-full bg-sage py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
         >
-          Solicitar mi cita
+          {t.ctaForm.submit}
         </button>
 
         <p id="cta-form-status" role="status" class="mt-3 text-center text-sm text-ink-soft" hidden>
@@ -136,7 +130,13 @@ const services = [
   </div>
 </section>
 
-<script>
+<script
+  define:vars={{
+    statusSending: t.ctaForm.statusSending,
+    statusSuccess: t.ctaForm.statusSuccess,
+    statusError: t.ctaForm.statusError,
+  }}
+>
   const whatsappNumber = '50687085037';
   const form = document.getElementById('cta-form') as HTMLFormElement | null;
   const status = document.getElementById('cta-form-status');
@@ -155,7 +155,7 @@ const services = [
 
     if (!status) return;
     status.hidden = false;
-    status.textContent = 'Enviando...';
+    status.textContent = statusSending;
 
     try {
       const response = await fetch(form.action, {
@@ -165,13 +165,13 @@ const services = [
       });
       const data = await response.json();
       if (data.success) {
-        status.textContent = 'Listo, te contactamos pronto.';
+        status.textContent = statusSuccess;
         form.reset();
       } else {
-        status.textContent = 'No se pudo enviar el correo, pero seguimos por WhatsApp.';
+        status.textContent = statusError;
       }
     } catch {
-      status.textContent = 'No se pudo enviar el correo, pero seguimos por WhatsApp.';
+      status.textContent = statusError;
     }
   });
 </script>
