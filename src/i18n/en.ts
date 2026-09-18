@@ -49,6 +49,15 @@ export const en: Dictionary = {
     altAfter: 'Smile after treatment',
     altBefore: 'Smile before treatment',
     sliderAriaLabel: 'Compare before and after',
+    prevCase: 'Previous case',
+    nextCase: 'Next case',
+    goToCase: 'View case',
+    cases: [
+      { slug: 'carillas_dentales', label: 'Dental Veneers' },
+      { slug: 'coronas_dentales', label: 'Dental Crowns' },
+      { slug: 'protesis_dentales', label: 'Dentures' },
+      { slug: 'ortodoncia_carillas', label: 'Orthodontics & Veneers' },
+    ],
   },
   services: {
     eyebrow: 'Services',

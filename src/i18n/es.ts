@@ -48,6 +48,15 @@ export const es = {
     altAfter: 'Sonrisa después del tratamiento',
     altBefore: 'Sonrisa antes del tratamiento',
     sliderAriaLabel: 'Comparar antes y después',
+    prevCase: 'Caso anterior',
+    nextCase: 'Caso siguiente',
+    goToCase: 'Ver caso',
+    cases: [
+      { slug: 'carillas_dentales', label: 'Carillas dentales' },
+      { slug: 'coronas_dentales', label: 'Coronas dentales' },
+      { slug: 'protesis_dentales', label: 'Prótesis dentales' },
+      { slug: 'ortodoncia_carillas', label: 'Ortodoncia y carillas' },
+    ],
   },
   services: {
     eyebrow: 'Servicios',
