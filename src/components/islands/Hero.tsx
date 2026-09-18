@@ -108,10 +108,10 @@ export default function Hero({ lang }: Props) {
           <div className="absolute -top-6 right-10 h-40 w-40 rounded-full bg-sage/30 blur-3xl" />
           <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20">
             <img
-              src={`${import.meta.env.BASE_URL}assets/fotos/main.webp`}
+              src={`${import.meta.env.BASE_URL}assets/fotos/foto_principal.webp`}
               alt={t.hero.imageAlt}
-              width={1087}
-              height={1447}
+              width={1086}
+              height={1448}
               fetchPriority="high"
               className="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
             />
