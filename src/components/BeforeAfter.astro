@@ -4,6 +4,24 @@ import { useTranslations } from '../i18n/utils';
 
 const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
+
+// The slider is a React island, so it can't use <Image />. Resolve the hashed
+// asset URLs here on the server and hand them over as plain props.
+const sources = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/*-{antes,despues}.webp',
+  { eager: true },
+);
+
+const photo = (slug: string, variant: 'antes' | 'despues') => {
+  const { src, width, height } = sources[`../assets/${slug}-${variant}.webp`].default;
+  return { src, width, height };
+};
+
+const cases = t.beforeAfter.cases.map((item) => ({
+  ...item,
+  antes: photo(item.slug, 'antes'),
+  despues: photo(item.slug, 'despues'),
+}));
 ---
 
 <section class="reveal flex flex-col items-center px-6 pb-14 lg:pb-20">
@@ -17,7 +35,7 @@ const t = useTranslations(locale);
     </p>
 
     <div class="mt-10">
-      <BeforeAfterSlider client:visible lang={locale} />
+      <BeforeAfterSlider client:visible lang={locale} cases={cases} />
     </div>
   </div>
 </section>

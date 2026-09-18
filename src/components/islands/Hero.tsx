@@ -1,4 +1,6 @@
 import { motion, MotionConfig } from 'motion/react';
+import heroPhoto from '../../assets/foto_principal.webp';
+import logo from '../../assets/logo-02.png';
 import { useTranslations, type Locale } from '../../i18n/utils';
 
 interface Props {
@@ -108,17 +110,17 @@ export default function Hero({ lang }: Props) {
           <div className="absolute -top-6 right-10 h-40 w-40 rounded-full bg-sage/30 blur-3xl" />
           <div className="relative aspect-[9/10] w-full overflow-hidden rounded-[32px] bg-gradient-to-br from-sage/30 via-sand to-sage-dark/20">
             <img
-              src={`${import.meta.env.BASE_URL}assets/fotos/foto_principal.webp`}
+              src={heroPhoto.src}
               alt={t.hero.imageAlt}
-              width={1086}
-              height={1448}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
               fetchPriority="high"
               className="absolute inset-x-0 bottom-0 h-[94%] w-full object-contain object-bottom"
             />
           </div>
 
           <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-black/5 bg-cream px-5 py-4 shadow-lg shadow-black/10">
-            <img src={`${import.meta.env.BASE_URL}assets/icon/logo-02.png`} alt="" className="h-10 w-10 object-contain" />
+            <img src={logo.src} alt="" width={40} height={40} loading="lazy" decoding="async" className="h-10 w-10 object-contain" />
             <div>
               <p className="text-sm font-medium text-ink">{t.hero.cardName}</p>
               <p className="text-sm text-ink-soft">{t.hero.cardRole}</p>

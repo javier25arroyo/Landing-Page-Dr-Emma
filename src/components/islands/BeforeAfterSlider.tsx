@@ -3,21 +3,32 @@ import { motion, MotionConfig } from 'motion/react';
 import { ArrowsHorizontalIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { useTranslations, type Locale } from '../../i18n/utils';
 
-interface Props {
-  lang: Locale;
+interface Photo {
+  src: string;
+  width: number;
+  height: number;
 }
 
-export default function BeforeAfterSlider({ lang }: Props) {
+interface Case {
+  slug: string;
+  label: string;
+  antes: Photo;
+  despues: Photo;
+}
+
+interface Props {
+  lang: Locale;
+  cases: Case[];
+}
+
+export default function BeforeAfterSlider({ lang, cases }: Props) {
   const t = useTranslations(lang);
-  const cases = t.beforeAfter.cases;
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(50);
   const [index, setIndex] = useState(0);
   const dragging = useRef(false);
 
   const current = cases[index];
-  const src = (variant: 'antes' | 'despues') =>
-    `${import.meta.env.BASE_URL}assets/tratamientos/${current.slug}-${variant}.webp`;
 
   const goTo = (i: number) => {
     setIndex((i + cases.length) % cases.length);
@@ -75,8 +86,12 @@ export default function BeforeAfterSlider({ lang }: Props) {
       >
         <img
           key={`${current.slug}-despues`}
-          src={src('despues')}
+          src={current.despues.src}
+          width={current.despues.width}
+          height={current.despues.height}
           alt={`${t.beforeAfter.altAfter} — ${current.label}`}
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
@@ -90,8 +105,12 @@ export default function BeforeAfterSlider({ lang }: Props) {
         >
           <img
             key={`${current.slug}-antes`}
-            src={src('antes')}
+            src={current.antes.src}
+            width={current.antes.width}
+            height={current.antes.height}
             alt={`${t.beforeAfter.altBefore} — ${current.label}`}
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             draggable={false}
           />
