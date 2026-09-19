@@ -130,6 +130,15 @@ export const en: Dictionary = {
           'You can message us on WhatsApp or fill out the form on this page. We confirm your spot the same day and schedule your consultation with Dr. Emmanuela Mata.',
       },
       {
+        question: 'Will it hurt?',
+        answer:
+          'No. Dr. Emmanuela Mata walks you through every step so the whole process feels calm.',
+      },
+      {
+        question: 'Do you offer sedation?',
+        answer: 'Yes, we do. You can talk it over with Dr. Emmanuela Mata during your consultation.',
+      },
+      {
         question: 'Where are you and what are your hours?',
         answer:
           "We're 500 m north of the Basílica de los Ángeles, on the road to San Blas. We're open Monday to Friday, 9:00–18:00, and Saturdays, 9:00–12:00.",

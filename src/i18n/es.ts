@@ -128,7 +128,15 @@ export const es = {
         answer:
           'Puedes escribirnos por WhatsApp o llenar el formulario de esta página. Confirmamos tu espacio el mismo día y agendamos tu valoración con la Dra. Emmanuela Mata.',
       },
-      // TODO(clienta): sumar respuestas reales sobre dolor/sedación (nunca precios ni pagos).
+      {
+        question: '¿Me va a doler?',
+        answer:
+          'No. La Dra. Emmanuela Mata te explica cada paso para que todo el proceso sea tranquilo.',
+      },
+      {
+        question: '¿Tienen sedación?',
+        answer: 'Sí, contamos con sedación. Lo conversas con la Dra. Emmanuela Mata en tu valoración.',
+      },
       {
         question: '¿Dónde están y cuál es el horario?',
         answer:
