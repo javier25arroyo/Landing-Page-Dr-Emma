@@ -10,6 +10,9 @@ interface Props {
 const arrow =
   'flex size-11 items-center justify-center rounded-full border border-sage-dark/30 text-ink transition-colors not-aria-disabled:hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-disabled:opacity-40';
 
+// Slides are narrower than the track on mobile so the next one peeks in; one step is one slide, not the track.
+const slideWidth = (track: HTMLElement) => track.firstElementChild?.clientWidth ?? track.clientWidth;
+
 export default function ServicesSlider({ lang }: Props) {
   const t = useTranslations(lang);
   const { list } = t.services;
@@ -20,13 +23,13 @@ export default function ServicesSlider({ lang }: Props) {
     const track = trackRef.current;
     if (!track) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+    track.scrollTo({ left: i * slideWidth(track), behavior: reduceMotion ? 'auto' : 'smooth' });
   };
 
   // Read the real scroll position, not `index`: the scroll event that updates it can lag behind a click.
   const current = () => {
     const track = trackRef.current;
-    return track ? activeIndex(track.scrollLeft, track.clientWidth, list.length) : 0;
+    return track ? activeIndex(track.scrollLeft, slideWidth(track), list.length) : 0;
   };
 
   const step = (direction: 1 | -1) => goTo(stepIndex(current(), direction, list.length));
@@ -54,10 +57,10 @@ export default function ServicesSlider({ lang }: Props) {
         aria-label={t.services.heading}
         tabIndex={0}
         onScroll={(e) =>
-          setIndex(activeIndex(e.currentTarget.scrollLeft, e.currentTarget.clientWidth, list.length))
+          setIndex(activeIndex(e.currentTarget.scrollLeft, slideWidth(e.currentTarget), list.length))
         }
         onKeyDown={handleKeyDown}
-        className="-ml-4 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] focus-visible:outline-none [&::-webkit-scrollbar]:hidden"
+        className="-ml-4 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [mask-image:linear-gradient(to_right,black_84%,transparent)] lg:[mask-image:none] [scrollbar-width:none] focus-visible:outline-none [&::-webkit-scrollbar]:hidden"
       >
         {list.map((service, i) => (
           <div
@@ -65,7 +68,7 @@ export default function ServicesSlider({ lang }: Props) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${list.length}`}
-            className="w-full shrink-0 snap-start py-12 pl-4 lg:flex lg:items-baseline lg:gap-16 lg:py-16"
+            className="w-[86%] shrink-0 snap-start py-12 pl-4 lg:w-full lg:flex lg:items-baseline lg:gap-16 lg:py-16"
           >
             <p aria-hidden="true" className="font-display text-6xl font-light text-sage-dark lg:w-44 lg:text-8xl">
               {service.n}
