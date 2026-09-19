@@ -1,20 +1,20 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-01.png';
+import logo from '../assets/logo-02.png';
 import reception from '../assets/recepcion.webp';
 import { useTranslations } from '../i18n/utils';
 
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="clinica" class="reveal bg-sage px-6 py-14 lg:py-20">
+<section id="clinica" class="bg-sand px-6 py-14 lg:py-20">
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
     <div class="h-[380px] overflow-hidden rounded-[32px]">
       <Image
         src={reception}
         alt={t.clinic.imageAlt}
-        widths={[576, 1152]}
-        sizes="(min-width: 1024px) 576px, 100vw"
+        widths={[576, 640, 1152]}
+        sizes="(min-width: 1024px) 576px, calc(100vw - 3rem)"
         class="h-full w-full object-cover object-[50%_25%]"
       />
     </div>

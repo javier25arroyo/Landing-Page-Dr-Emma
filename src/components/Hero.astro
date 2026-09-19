@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import heroPhoto from '../assets/foto_principal.webp';
+import logo from '../assets/logo-02.png';
+import { useTranslations } from '../i18n/utils';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section id="top" class="relative isolate overflow-hidden bg-sage">
+  <div class="mx-auto grid max-w-[1152px] grid-cols-1 gap-x-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+    <div class="self-center py-14 lg:py-14">
+      <h1 class="font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-[1.02] font-light tracking-[-0.02em] text-ink">
+        {t.hero.titleLine1}
+        <br />
+        {t.hero.titleLine2Pre}
+        <span class="write-in inline-block font-script text-[1.3em] leading-none">{t.hero.titleLine2Script}</span>
+      </h1>
+
+      <p class="mt-6 max-w-md text-lg leading-relaxed text-ink">{t.hero.paragraph}</p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="#cita"
+          class="rounded-full bg-ink px-7 py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85"
+        >
+          {t.hero.ctaPrimary}
+        </a>
+        <a
+          href="#servicios"
+          class="rounded-full border border-ink/40 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-ink/10"
+        >
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+
+      <p class="mt-5 text-sm text-ink">{t.hero.note}</p>
+    </div>
+
+    <div class="relative mx-auto w-full max-w-[520px] self-end lg:max-w-[min(100%,calc((100svh-7rem)*0.75))] lg:pt-8">
+      <div class="pointer-events-none absolute top-[36%] left-1/2 aspect-square w-[105%] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
+        <span class="breathe absolute inset-0 rounded-full border border-cream/60"></span>
+        <span class="breathe absolute inset-[10%] rounded-full border border-brass [--breathe-delay:-1.2s]"></span>
+        <span class="breathe absolute inset-[20%] rounded-full bg-cream/20 [--breathe-delay:-2.4s]"></span>
+      </div>
+
+      <Image
+        src={heroPhoto}
+        alt={t.hero.imageAlt}
+        widths={[480, 540, 640, 1086]}
+        sizes="(min-width: 1024px) 540px, min(calc(100vw - 3rem), 520px)"
+        loading="eager"
+        fetchpriority="high"
+        class="relative block h-auto w-full"
+      />
+
+      <div class="absolute bottom-6 left-0 flex items-center gap-3 rounded-2xl bg-cream px-5 py-4 lg:-left-6">
+        <Image src={logo} alt="" height={40} densities={[1, 2]} class="h-10 w-auto" />
+        <div>
+          <p class="text-sm font-medium text-ink">{t.hero.cardName}</p>
+          <p class="text-sm text-ink-soft">{t.hero.cardRole}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

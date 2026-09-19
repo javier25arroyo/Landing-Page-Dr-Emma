@@ -1,17 +1,18 @@
 ---
 import { CaretDownIcon, ClockIcon, MapPinIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from '../i18n/utils';
+import { whatsappUrl } from '../lib/contact';
 
 const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
 
-const whatsappUrl = `https://wa.me/50687085037?text=${encodeURIComponent(t.ctaForm.whatsappMessage)}`;
+const waHref = whatsappUrl(t.ctaForm.whatsappMessage);
 // ponytail: search by text, so the pin is approximate. Swap for the clinic's own Maps share link when the client sends it.
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('500 m norte de la Basílica de Los Ángeles, calle a San Blas, Cartago, Costa Rica')}`;
 const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
 ---
 
-<section id="cita" class="reveal px-6 pb-16 lg:pb-24">
+<section id="cita" class="px-6 pb-16 lg:pb-24">
   <div class="mx-auto max-w-[1152px] rounded-[40px] bg-sage p-6 sm:p-8 lg:p-14">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
       <div>
@@ -26,14 +27,14 @@ const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
           <div class="flex gap-4">
             <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.whatsappLabel}</p>
-              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class={`mt-1 inline-block text-lg text-ink ${linkClass}`}>8708-5037</a>
+              <p class="text-sm text-ink">{t.ctaForm.whatsappLabel}</p>
+              <a href={waHref} target="_blank" rel="noopener noreferrer" class={`mt-1 inline-block text-lg text-ink ${linkClass}`}>8708-5037</a>
             </div>
           </div>
           <div class="flex gap-4">
             <MapPinIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.addressLabel}</p>
+              <p class="text-sm text-ink">{t.ctaForm.addressLabel}</p>
               <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`mt-1 inline-block text-lg text-ink ${linkClass}`}>
                 {t.ctaForm.addressValue}
               </a>
@@ -42,7 +43,7 @@ const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
           <div class="flex gap-4">
             <ClockIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
-              <p class="text-xs tracking-[1.2px] text-ink uppercase">{t.ctaForm.hoursLabel}</p>
+              <p class="text-sm text-ink">{t.ctaForm.hoursLabel}</p>
               <p class="mt-1 text-lg text-ink">{t.ctaForm.hoursWeekday}</p>
               <p class="text-lg text-ink">{t.ctaForm.hoursSaturday}</p>
             </div>
@@ -129,13 +130,13 @@ const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
 
         <button
           type="submit"
-          class="mt-5 w-full rounded-full bg-sage py-3.5 text-sm font-medium text-ink transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          class="mt-5 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {t.ctaForm.submit}
         </button>
 
         <a
-          href={whatsappUrl}
+          href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-black/15 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5"

@@ -5,6 +5,7 @@ import { useTranslations, type Locale } from '../../i18n/utils';
 
 interface Photo {
   src: string;
+  srcSet: string;
   width: number;
   height: number;
 }
@@ -87,6 +88,8 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
         <img
           key={`${current.slug}-despues`}
           src={current.despues.src}
+          srcSet={current.despues.srcSet}
+          sizes="(min-width: 896px) 896px, 100vw"
           width={current.despues.width}
           height={current.despues.height}
           alt={`${t.beforeAfter.altAfter} — ${current.label}`}
@@ -106,6 +109,8 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
           <img
             key={`${current.slug}-antes`}
             src={current.antes.src}
+            srcSet={current.antes.srcSet}
+            sizes="(min-width: 896px) 896px, 100vw"
             width={current.antes.width}
             height={current.antes.height}
             alt={`${t.beforeAfter.altBefore} — ${current.label}`}
@@ -165,7 +170,7 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
         </button>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-2">
+      <div className="mt-2 flex items-center justify-center">
         {cases.map((c, i) => (
           <button
             key={c.slug}
@@ -173,10 +178,12 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
             onClick={() => goTo(i)}
             aria-label={`${t.beforeAfter.goToCase}: ${c.label}`}
             aria-current={i === index}
-            className={`size-2.5 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-              i === index ? 'bg-sage-dark' : 'bg-sage-dark/25'
-            }`}
-          />
+            className="group flex h-11 w-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink"
+          >
+            <span
+              className={`size-2.5 rounded-full transition-colors ${i === index ? 'bg-sage-dark' : 'bg-sage-dark/25 group-hover:bg-sage-dark/50'}`}
+            />
+          </button>
         ))}
       </div>
     </MotionConfig>
