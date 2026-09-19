@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import { useTranslations } from '../i18n/utils';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 import WhatsappFab from '../components/WhatsappFab.astro';
@@ -26,7 +26,8 @@ const site = Astro.site ?? Astro.url;
 const canonicalUrl = Astro.url.href;
 const esAbsoluteUrl = new URL(esUrl, site).href;
 const enAbsoluteUrl = new URL(enUrl, site).href;
-const ogImageUrl = new URL(ogImage.src, site).href;
+const ogPhoto = await getImage({ src: ogImage, width: 1200, height: 630, format: 'jpeg', position: 'attention' });
+const ogImageUrl = new URL(ogPhoto.src, site).href;
 const ogLocale = locale === 'es' ? 'es_CR' : 'en_US';
 const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 ---
@@ -52,12 +53,16 @@ const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={title} />
 		<meta property="og:locale" content={ogLocale} />
 		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={title} />
 		<StructuredData />
 		<Font cssVariable="--astro-font-display" preload />
 		<Font cssVariable="--astro-font-body" preload />

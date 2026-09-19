@@ -16,7 +16,7 @@ export const es = {
   layout: {
     title: 'Dra. Emmanuela Mata — Odontología de confianza',
     description:
-      'Odontología estética, ortodoncia e implantes en un ambiente sereno. Agenda tu valoración sin costo con la Dra. Emmanuela Mata.',
+      'Odontología estética, ortodoncia e implantes en un ambiente sereno. Agenda tu valoración con la Dra. Emmanuela Mata.',
     skipToContent: 'Saltar al contenido',
   },
   hero: {
@@ -26,8 +26,7 @@ export const es = {
     paragraph:
       'En el consultorio de la Dra. Emmanuela Mata cada tratamiento empieza por escucharte. Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al dentista.',
     ctaPrimary: 'Agenda tu valoración',
-    ctaSecondary: 'Ver servicios',
-    note: 'Tu primera valoración no tiene costo.',
+    note: 'Tu valoración la hace la propia Dra. Emmanuela Mata.',
     cardName: 'Dra. Emmanuela Mata',
     cardRole: 'Cirujana dentista',
     imageAlt: 'Dra. Emmanuela Mata',
@@ -127,13 +126,17 @@ export const es = {
       {
         question: '¿Cómo agendo mi primera cita?',
         answer:
-          'Puedes escribirnos por WhatsApp o llenar el formulario de esta página. Confirmamos tu espacio el mismo día y agendamos una valoración inicial sin costo.',
+          'Puedes escribirnos por WhatsApp o llenar el formulario de esta página. Confirmamos tu espacio el mismo día y agendamos tu valoración con la Dra. Emmanuela Mata.',
       },
       {
-        question: '¿Trabajan con seguros dentales?',
-        answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
+        question: '¿Me va a doler?',
+        answer:
+          'No. La Dra. Emmanuela Mata te explica cada paso para que todo el proceso sea tranquilo.',
       },
-      // TODO(clienta): sumar respuestas reales sobre dolor/sedación, costos y formas de pago.
+      {
+        question: '¿Tienen sedación?',
+        answer: 'Sí, contamos con sedación. Lo conversas con la Dra. Emmanuela Mata en tu valoración.',
+      },
       {
         question: '¿Dónde están y cuál es el horario?',
         answer:
@@ -142,7 +145,7 @@ export const es = {
     ],
   },
   ctaForm: {
-    heading: 'Agenda tu valoración sin costo',
+    heading: 'Agenda tu valoración',
     paragraph:
       'Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto para ti.',
     whatsappLabel: 'WhatsApp',

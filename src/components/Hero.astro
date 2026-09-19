@@ -1,8 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import { WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
 import heroPhoto from '../assets/foto_principal.webp';
 import logo from '../assets/logo-02.png';
 import { useTranslations } from '../i18n/utils';
+import { whatsappUrl } from '../lib/contact';
 
 const t = useTranslations(Astro.currentLocale);
 ---
@@ -14,7 +16,7 @@ const t = useTranslations(Astro.currentLocale);
         {t.hero.titleLine1}
         <br />
         {t.hero.titleLine2Pre}
-        <span class="write-in inline-block font-script text-[1.3em] leading-none">{t.hero.titleLine2Script}</span>
+        <span class="write-in ml-[0.14em] inline-block font-script text-[1.22em] leading-none">{t.hero.titleLine2Script}</span>
       </h1>
 
       <p class="mt-6 max-w-md text-lg leading-relaxed text-ink">{t.hero.paragraph}</p>
@@ -27,10 +29,13 @@ const t = useTranslations(Astro.currentLocale);
           {t.hero.ctaPrimary}
         </a>
         <a
-          href="#servicios"
-          class="rounded-full border border-ink/40 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-ink/10"
+          href={whatsappUrl(t.ctaForm.whatsappMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 rounded-full border border-ink/40 px-7 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-ink/10"
         >
-          {t.hero.ctaSecondary}
+          <WhatsappLogoIcon weight="thin" size={20} aria-hidden="true" />
+          {t.nav.whatsapp}
         </a>
       </div>
 
