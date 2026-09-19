@@ -1,0 +1,55 @@
+---
+import reception from '../assets/recepcion.webp';
+import { getRelativeLocaleUrl } from '../i18n/routing';
+import { useTranslations } from '../i18n/utils';
+
+const locale = Astro.currentLocale ?? 'es';
+const t = useTranslations(locale);
+const site = Astro.site ?? Astro.url;
+
+const dentist = {
+  '@context': 'https://schema.org',
+  '@type': 'Dentist',
+  name: 'Dra. Emmanuela Mata',
+  url: new URL(getRelativeLocaleUrl(locale, ''), site).href,
+  image: new URL(reception.src, site).href,
+  telephone: '+506 8708-5037',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: t.ctaForm.addressValue,
+    addressLocality: 'Cartago',
+    addressCountry: 'CR',
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '09:00',
+      closes: '12:00',
+    },
+  ],
+  sameAs: [
+    'https://www.instagram.com/dra.emmanuela_mata/',
+    'https://www.facebook.com/vidadental.cr',
+  ],
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.list.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(dentist)} />
+<script type="application/ld+json" set:html={JSON.stringify(faqPage)} />

@@ -13,8 +13,8 @@ const t = useTranslations(Astro.currentLocale);
         <Image
           src={mainPhoto}
           alt={t.about.imageAlt}
-          widths={[472, 944]}
-          sizes="(min-width: 1024px) 472px, 100vw"
+          widths={[472, 640, 944]}
+          sizes="(min-width: 1024px) 472px, calc(100vw - 3rem)"
           class="aspect-[472/500] w-full object-cover object-top"
         />
       </div>
