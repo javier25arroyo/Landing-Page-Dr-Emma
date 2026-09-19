@@ -9,7 +9,7 @@ const t = useTranslations(locale);
 const waHref = whatsappUrl(t.ctaForm.whatsappMessage);
 // ponytail: search by text, so the pin is approximate. Swap for the clinic's own Maps share link when the client sends it.
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('500 m norte de la Basílica de Los Ángeles, calle a San Blas, Cartago, Costa Rica')}`;
-const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
+const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underline';
 ---
 
 <section id="cita" class="px-6 pb-16 lg:pb-24">
@@ -28,14 +28,14 @@ const linkClass = 'underline-offset-4 hover:underline focus-visible:underline';
             <WhatsappLogoIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
               <p class="text-sm text-ink">{t.ctaForm.whatsappLabel}</p>
-              <a href={waHref} target="_blank" rel="noopener noreferrer" class={`mt-1 inline-block text-lg text-ink ${linkClass}`}>8708-5037</a>
+              <a href={waHref} target="_blank" rel="noopener noreferrer" class={`-mt-1 inline-block text-lg text-ink ${linkClass}`}>8708-5037</a>
             </div>
           </div>
           <div class="flex gap-4">
             <MapPinIcon weight="thin" size={28} className="shrink-0 text-ink" aria-hidden="true" />
             <div>
               <p class="text-sm text-ink">{t.ctaForm.addressLabel}</p>
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`mt-1 inline-block text-lg text-ink ${linkClass}`}>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" class={`-mt-1 inline-block text-lg text-ink ${linkClass}`}>
                 {t.ctaForm.addressValue}
               </a>
             </div>
