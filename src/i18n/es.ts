@@ -5,12 +5,13 @@ export const es = {
     specialist: 'La Especialista',
     testimonials: 'Testimonios',
     faq: 'Preguntas',
-    bookCta: 'Agendar cita',
+    bookCta: 'Agenda tu valoración',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Navegación principal',
     mobileNav: 'Menú móvil',
     footerNav: 'Enlaces del pie de página',
+    whatsapp: 'Escríbenos por WhatsApp',
   },
   layout: {
     title: 'Dra. Emmanuela Mata — Odontología de confianza',
@@ -19,7 +20,6 @@ export const es = {
     skipToContent: 'Saltar al contenido',
   },
   hero: {
-    eyebrow: 'Odontología de confianza',
     titleLine1: 'Tu sonrisa,',
     titleLine2Pre: 'cuidada con',
     titleLine2Script: 'calma',
@@ -27,18 +27,12 @@ export const es = {
       'En el consultorio de la Dra. Emmanuela Mata cada tratamiento empieza por escucharte. Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al dentista.',
     ctaPrimary: 'Agenda tu valoración',
     ctaSecondary: 'Ver servicios',
-    statYearsValue: '12+',
-    statYearsLabel: 'Años de experiencia',
-    statSmilesValue: '3,400',
-    statSmilesLabel: 'Sonrisas atendidas',
-    statRatingValue: '4.9',
-    statRatingLabel: 'Calificación promedio',
+    note: 'Tu primera valoración no tiene costo.',
     cardName: 'Dra. Emmanuela Mata',
-    cardRole: 'Cirujana dentista · Céd. Prof.',
+    cardRole: 'Cirujana dentista',
     imageAlt: 'Dra. Emmanuela Mata',
   },
   beforeAfter: {
-    eyebrow: 'Resultados',
     titlePre: 'El antes y el',
     titleScript: 'después',
     paragraph:
@@ -48,39 +42,44 @@ export const es = {
     altAfter: 'Sonrisa después del tratamiento',
     altBefore: 'Sonrisa antes del tratamiento',
     sliderAriaLabel: 'Comparar antes y después',
+    prevCase: 'Caso anterior',
+    nextCase: 'Caso siguiente',
+    goToCase: 'Ver caso',
+    cases: [
+      { slug: 'carillas_dentales', label: 'Carillas dentales' },
+      { slug: 'coronas_dentales', label: 'Coronas dentales' },
+      { slug: 'protesis_dentales', label: 'Prótesis dentales' },
+      { slug: 'ortodoncia_carillas', label: 'Ortodoncia y carillas' },
+    ],
   },
   services: {
-    eyebrow: 'Servicios',
     heading: 'Todo lo que tu sonrisa necesita, en un solo lugar',
-    subheading: 'Planes de tratamiento claros, sin sorpresas y a tu ritmo.',
+    prev: 'Servicio anterior',
+    next: 'Servicio siguiente',
+    goTo: 'Ver servicio',
     list: [
       {
         n: '01',
-        title: 'Odontología estética',
-        text: 'Carillas, blanqueamiento y diseño de sonrisa pensados para verse naturales, no fabricados.',
-      },
-      {
-        n: '02',
-        title: 'Ortodoncia invisible',
-        text: 'Alineadores transparentes y brackets estéticos con seguimiento cercano en cada etapa.',
-      },
-      {
-        n: '03',
-        title: 'Implantes dentales',
-        text: 'Reemplazo de piezas con implantes de titanio y coronas de porcelana a la medida.',
-      },
-      {
-        n: '04',
         title: 'Odontología general',
         text: 'Limpiezas, resinas y revisiones preventivas en un ambiente tranquilo y sin prisas.',
       },
       {
-        n: '05',
-        title: 'Endodoncia',
-        text: 'Tratamientos de conducto con tecnología de imagen para conservar tu diente natural.',
+        n: '02',
+        title: 'Odontología estética',
+        text: 'Carillas, blanqueamiento y diseño de sonrisa pensados para verse naturales, no fabricados.',
       },
       {
-        n: '06',
+        n: '03',
+        title: 'Ortodoncia',
+        text: 'Alineadores transparentes y brackets estéticos con seguimiento cercano en cada etapa.',
+      },
+      {
+        n: '04',
+        title: 'Implantes dentales',
+        text: 'Reemplazo de piezas con implantes de titanio y coronas de porcelana a la medida.',
+      },
+      {
+        n: '05',
         title: 'Cirugía terceras molares',
         text: 'Cirugía para extraer las cordales con protocolos de recuperación cómoda.',
       },
@@ -98,28 +97,31 @@ export const es = {
     ],
   },
   about: {
-    eyebrow: 'Conoce a la Dra.',
     heading: 'Cercanía, precisión y cero juicios',
     bio1:
       'Soy Emmanuela Mata, cirujana dentista con más de doce años acompañando a personas que —como muchas— llegaban con miedo o vergüenza. Mi forma de trabajar es simple: explicar todo con claridad, respetar tus tiempos y tratarte como me gustaría que me trataran a mí.',
     bio2:
-      'Me especialicé en odontología estética y rehabilitación para devolver funciones sin perder lo natural de cada sonrisa.',
+      'Lo que más disfruto es la parte estética y restauradora: lograr que cada sonrisa se vea natural y se sienta tuya. También trabajé muchos años en turismo dental.',
     imageAlt: 'Dra. Emmanuela Mata',
     credentials: [
-      { title: 'Estética', label: 'Especialidad' },
+      { title: 'Cirujana dentista', label: 'Profesión' },
       { title: 'Universidad Latina de Costa Rica', label: 'Formación' },
       { title: 'Colegiada', label: 'Certificación' },
     ],
+    stats: [
+      { value: '12+', label: 'Años de experiencia' },
+      { value: '3,400', label: 'Sonrisas atendidas' },
+      { value: '4.9', label: 'Calificación promedio' },
+    ],
   },
   testimonials: {
-    eyebrow: 'Testimonios',
+    heading: 'Testimonios',
     quote:
       '"Siempre tuve pánico al dentista. Con la Dra. Emmanuela fue la primera vez que salí de una consulta tranquila y sonriendo de verdad."',
     name: 'Valeria Cordero',
     role: 'Diseño de sonrisa',
   },
   faq: {
-    eyebrow: 'Preguntas frecuentes',
     heading: 'Antes de tu primera visita',
     list: [
       {
@@ -131,14 +133,16 @@ export const es = {
         question: '¿Trabajan con seguros dentales?',
         answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
       },
+      // TODO(clienta): sumar respuestas reales sobre dolor/sedación, costos y formas de pago.
       {
-        question: 'Agenda tu cita para valorarte',
-        answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
+        question: '¿Dónde están y cuál es el horario?',
+        answer:
+          'Estamos 500 metros al norte de la Basílica de Los Ángeles, calle a San Blas. Atendemos de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00.',
       },
     ],
   },
   ctaForm: {
-    heading: 'Reserva tu valoración',
+    heading: 'Agenda tu valoración sin costo',
     paragraph:
       'Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto para ti.',
     whatsappLabel: 'WhatsApp',
@@ -153,16 +157,18 @@ export const es = {
     fieldService: 'Servicio',
     fieldMessage: 'Mensaje',
     fieldMessagePlaceholder: 'Cuéntanos brevemente qué necesitas',
-    submit: 'Solicitar mi cita',
+    submit: 'Solicitar mi valoración',
     statusSending: 'Enviando...',
-    statusSuccess: 'Listo, te contactamos pronto.',
-    statusError: 'No se pudo enviar el correo, pero seguimos por WhatsApp.',
+    statusSuccess: 'Recibimos tu solicitud. Te contactamos pronto.',
+    statusError: 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.',
+    whatsappCta: 'Prefiero escribir por WhatsApp',
+    whatsappMessage: 'Hola, quisiera agendar una valoración.',
     services: [
-      { value: 'Odontología estética', label: 'Odontología estética' },
-      { value: 'Ortodoncia invisible', label: 'Ortodoncia invisible' },
-      { value: 'Implantes dentales', label: 'Implantes dentales' },
+      { value: 'Valoración inicial (aún no sé qué necesito)', label: 'Aún no lo sé, quiero una valoración' },
       { value: 'Odontología general', label: 'Odontología general' },
-      { value: 'Endodoncia', label: 'Endodoncia' },
+      { value: 'Odontología estética', label: 'Odontología estética' },
+      { value: 'Ortodoncia', label: 'Ortodoncia' },
+      { value: 'Implantes dentales', label: 'Implantes dentales' },
       { value: 'Cirugía terceras molares', label: 'Cirugía terceras molares' },
     ],
   },

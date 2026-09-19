@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/islands/Hero';
+import Hero from '../components/Hero.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Services from '../components/Services.astro';
 import Clinic from '../components/Clinic.astro';
@@ -15,7 +15,7 @@ import Footer from '../components/Footer.astro';
 <Layout>
   <Header />
   <main id="main">
-    <Hero client:load lang={Astro.currentLocale ?? 'es'} />
+    <Hero />
     <BeforeAfter />
     <Services />
     <Clinic />
@@ -26,22 +26,3 @@ import Footer from '../components/Footer.astro';
   </main>
   <Footer />
 </Layout>
-
-<script>
-  // Reveal each section every time it re-enters the viewport, from whichever
-  // edge scroll direction puts it on: rect.top < 0 means it's coming back
-  // into view from above (scrolling up), so it should settle downward;
-  // rect.top >= 0 means it's arriving from below (scrolling down).
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        const el = entry.target;
-        el.classList.toggle('reveal-up', entry.boundingClientRect.top < 0);
-        el.classList.toggle('is-visible', entry.isIntersecting);
-      }
-    },
-    { threshold: 0.15 },
-  );
-
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-</script>

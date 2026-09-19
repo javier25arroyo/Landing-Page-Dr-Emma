@@ -7,10 +7,11 @@
   --color-sage: #9da574;
   --color-sage-dark: #6c7744;
   --color-sand: #f3eee5;
+  --color-brass: #b8975a; /* marco dorado del espejo de recepción; solo decorativo */
 
-  --font-display: "Fraunces", serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-script: "Pinyon Script", cursive;
+  --font-display: var(--astro-font-display), serif;
+  --font-body: var(--astro-font-body), sans-serif;
+  --font-script: var(--astro-font-script), cursive;
 }
 
 body {
@@ -23,27 +24,45 @@ section[id] {
   scroll-margin-top: 5.5rem;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+::selection {
+  background-color: var(--color-sage);
+  color: var(--color-ink);
 }
 
-.reveal.reveal-up {
-  transform: translateY(-24px);
+/* Hero: three rings breathe on a 10s cycle (4s in, 6s out), offset so they ripple. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.45;
+  }
+  40% {
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+/* "calma" is written left to right, once. */
+@keyframes write-in {
+  from {
+    clip-path: inset(-15% 100% -15% -5%);
+  }
+  to {
+    clip-path: inset(-15% -8% -15% -5%);
+  }
+}
+
+.breathe {
+  animation: breathe 10s ease-in-out var(--breathe-delay, 0s) infinite;
+}
+
+.write-in {
+  animation: write-in 1.8s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .breathe,
+  .write-in {
+    animation: none;
   }
 }

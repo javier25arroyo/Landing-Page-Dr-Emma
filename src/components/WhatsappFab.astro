@@ -1,0 +1,34 @@
+---
+import { WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
+import { useTranslations } from '../i18n/utils';
+import { whatsappUrl } from '../lib/contact';
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<a
+  id="whatsapp-fab"
+  href={whatsappUrl(t.ctaForm.whatsappMessage)}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={t.nav.whatsapp}
+  class="fixed right-4 bottom-4 z-40 flex items-center gap-2 rounded-full bg-ink p-3.5 text-sm sm:px-5 font-medium text-cream transition-[opacity,translate] duration-300 ease-out motion-reduce:transition-none [&[inert]]:pointer-events-none [&[inert]]:translate-y-2 [&[inert]]:opacity-0"
+  inert
+>
+  <WhatsappLogoIcon weight="thin" size={22} aria-hidden="true" />
+  <span class="hidden sm:inline">{t.ctaForm.whatsappLabel}</span>
+</a>
+
+<script>
+  // Hidden while the hero, the booking section or the footer is on screen: they already carry the contact.
+  const fab = document.getElementById('whatsapp-fab');
+  const onScreen = new Set<Element>();
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) onScreen.add(entry.target);
+      else onScreen.delete(entry.target);
+    }
+    fab?.toggleAttribute('inert', onScreen.size > 0);
+  });
+  document.querySelectorAll('#top, #cita, footer').forEach((el) => observer.observe(el));
+</script>

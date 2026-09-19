@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { ListIcon, XIcon } from '@phosphor-icons/react/ssr';
+import logo from '../assets/logo-02.png';
 import { useTranslations } from '../i18n/utils';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 
@@ -22,7 +24,7 @@ const links = [
 <header class="sticky top-0 z-50 border-b border-black/5 bg-cream/85 backdrop-blur">
   <div class="mx-auto flex max-w-[1152px] items-center justify-between gap-3 px-6 py-4">
     <a href="#top" class="flex items-center">
-      <img src={`${import.meta.env.BASE_URL}assets/icon/logo-02.png`} alt="Dra. Emmanuela Mata" class="h-11 w-auto" />
+      <Image src={logo} alt="Dra. Emmanuela Mata" height={44} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
     </a>
 
     <nav class="hidden items-center gap-8 md:flex" aria-label={t.nav.mainNav}>
@@ -43,7 +45,7 @@ const links = [
     <div class="flex items-center gap-1">
       <a
         href="#cita"
-        class="rounded-full bg-sage px-5 py-2.5 text-sm font-medium text-ink transition-opacity hover:opacity-90"
+        class="rounded-full bg-ink px-5 py-2.5 text-sm font-medium whitespace-nowrap text-cream transition-colors hover:bg-ink/85"
       >
         {t.nav.bookCta}
       </a>

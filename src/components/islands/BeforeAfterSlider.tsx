@@ -1,17 +1,40 @@
 import { useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
-import { ArrowsHorizontalIcon } from '@phosphor-icons/react';
+import { ArrowsHorizontalIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { useTranslations, type Locale } from '../../i18n/utils';
+
+interface Photo {
+  src: string;
+  srcSet: string;
+  width: number;
+  height: number;
+}
+
+interface Case {
+  slug: string;
+  label: string;
+  antes: Photo;
+  despues: Photo;
+}
 
 interface Props {
   lang: Locale;
+  cases: Case[];
 }
 
-export default function BeforeAfterSlider({ lang }: Props) {
+export default function BeforeAfterSlider({ lang, cases }: Props) {
   const t = useTranslations(lang);
   const containerRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(50);
+  const [index, setIndex] = useState(0);
   const dragging = useRef(false);
+
+  const current = cases[index];
+
+  const goTo = (i: number) => {
+    setIndex((i + cases.length) % cases.length);
+    setPosition(50);
+  };
 
   const updateFromClientX = (clientX: number) => {
     const el = containerRef.current;
@@ -60,11 +83,18 @@ export default function BeforeAfterSlider({ lang }: Props) {
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
-        className="relative aspect-[848/565] w-full touch-none overflow-hidden rounded-[32px] select-none"
+        className="relative aspect-[7/3] w-full touch-none overflow-hidden rounded-[32px] bg-ink/5 select-none"
       >
         <img
-          src={`${import.meta.env.BASE_URL}assets/images/before-after-slider.png`}
-          alt={t.beforeAfter.altAfter}
+          key={`${current.slug}-despues`}
+          src={current.despues.src}
+          srcSet={current.despues.srcSet}
+          sizes="(min-width: 896px) 896px, 100vw"
+          width={current.despues.width}
+          height={current.despues.height}
+          alt={`${t.beforeAfter.altAfter} — ${current.label}`}
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           draggable={false}
         />
@@ -77,8 +107,15 @@ export default function BeforeAfterSlider({ lang }: Props) {
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         >
           <img
-            src={`${import.meta.env.BASE_URL}assets/images/sonrisa-antes.png`}
-            alt={t.beforeAfter.altBefore}
+            key={`${current.slug}-antes`}
+            src={current.antes.src}
+            srcSet={current.antes.srcSet}
+            sizes="(min-width: 896px) 896px, 100vw"
+            width={current.antes.width}
+            height={current.antes.height}
+            alt={`${t.beforeAfter.altBefore} — ${current.label}`}
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
             draggable={false}
           />
@@ -107,6 +144,47 @@ export default function BeforeAfterSlider({ lang }: Props) {
             <ArrowsHorizontalIcon weight="thin" size={22} className="text-ink" aria-hidden="true" />
           </motion.div>
         </div>
+      </div>
+
+      <div className="mt-5 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={() => goTo(index - 1)}
+          aria-label={t.beforeAfter.prevCase}
+          className="flex size-10 items-center justify-center rounded-full border border-sage-dark/30 text-ink transition-colors hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <CaretLeftIcon weight="thin" size={20} aria-hidden="true" />
+        </button>
+
+        <p className="min-w-44 text-center text-sm tracking-[1.2px] text-ink-soft uppercase">
+          {current.label}
+        </p>
+
+        <button
+          type="button"
+          onClick={() => goTo(index + 1)}
+          aria-label={t.beforeAfter.nextCase}
+          className="flex size-10 items-center justify-center rounded-full border border-sage-dark/30 text-ink transition-colors hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          <CaretRightIcon weight="thin" size={20} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div className="mt-2 flex items-center justify-center">
+        {cases.map((c, i) => (
+          <button
+            key={c.slug}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`${t.beforeAfter.goToCase}: ${c.label}`}
+            aria-current={i === index}
+            className="group flex h-11 w-8 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ink"
+          >
+            <span
+              className={`size-2.5 rounded-full transition-colors ${i === index ? 'bg-sage-dark' : 'bg-sage-dark/25 group-hover:bg-sage-dark/50'}`}
+            />
+          </button>
+        ))}
       </div>
     </MotionConfig>
   );
