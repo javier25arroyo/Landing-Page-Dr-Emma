@@ -18,7 +18,7 @@ export const en: Dictionary = {
   layout: {
     title: 'Dr. Emmanuela Mata — Trusted Dentistry',
     description:
-      'Cosmetic dentistry, orthodontics, and implants in a calm, welcoming space. Book your free consultation with Dr. Emmanuela Mata.',
+      'Cosmetic dentistry, orthodontics, and implants in a calm, welcoming space. Book your consultation with Dr. Emmanuela Mata.',
     skipToContent: 'Skip to content',
   },
   hero: {
@@ -28,8 +28,7 @@ export const en: Dictionary = {
     paragraph:
       "At Dr. Emmanuela Mata's practice, every treatment starts with listening to you. Precise dentistry in a serene setting, designed to help you leave dental fear behind.",
     ctaPrimary: 'Book your consultation',
-    ctaSecondary: 'View services',
-    note: 'Your first consultation is free.',
+    note: 'Your consultation is with Dr. Emmanuela Mata herself.',
     cardName: 'Dr. Emmanuela Mata',
     cardRole: 'Dental Surgeon',
     imageAlt: 'Dr. Emmanuela Mata',
@@ -128,11 +127,7 @@ export const en: Dictionary = {
       {
         question: 'How do I book my first appointment?',
         answer:
-          'You can message us on WhatsApp or fill out the form on this page. We confirm your spot the same day and schedule a free initial consultation.',
-      },
-      {
-        question: 'Do you work with dental insurance?',
-        answer: "Message us on WhatsApp at 8708-5037 and we'll gladly give you all the details.",
+          'You can message us on WhatsApp or fill out the form on this page. We confirm your spot the same day and schedule your consultation with Dr. Emmanuela Mata.',
       },
       {
         question: 'Where are you and what are your hours?',
@@ -142,7 +137,7 @@ export const en: Dictionary = {
     ],
   },
   ctaForm: {
-    heading: 'Book your free consultation',
+    heading: 'Book your consultation',
     paragraph:
       "Tell us what you need and we'll reach out the same day to find the perfect time for you.",
     whatsappLabel: 'WhatsApp',
