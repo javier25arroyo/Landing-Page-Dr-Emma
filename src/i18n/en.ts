@@ -7,7 +7,7 @@ export const en: Dictionary = {
     specialist: 'The Specialist',
     testimonials: 'Testimonials',
     faq: 'FAQ',
-    bookCta: 'Book Appointment',
+    bookCta: 'Book a consultation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNav: 'Main navigation',
@@ -36,7 +36,7 @@ export const en: Dictionary = {
     statRatingValue: '4.9',
     statRatingLabel: 'Average rating',
     cardName: 'Dr. Emmanuela Mata',
-    cardRole: 'Dental Surgeon · Licensed Professional',
+    cardRole: 'Dental Surgeon',
     imageAlt: 'Dr. Emmanuela Mata',
   },
   beforeAfter: {
@@ -142,13 +142,14 @@ export const en: Dictionary = {
         answer: "Message us on WhatsApp at 8708-5037 and we'll gladly give you all the details.",
       },
       {
-        question: 'Book your appointment for an assessment',
-        answer: "Message us on WhatsApp at 8708-5037 and we'll gladly give you all the details.",
+        question: 'Where are you and what are your hours?',
+        answer:
+          "We're 500 m north of the Basílica de los Ángeles, on the road to San Blas. We're open Monday to Friday, 9:00–18:00, and Saturdays, 9:00–12:00.",
       },
     ],
   },
   ctaForm: {
-    heading: 'Book your consultation',
+    heading: 'Book your free consultation',
     paragraph:
       "Tell us what you need and we'll reach out the same day to find the perfect time for you.",
     whatsappLabel: 'WhatsApp',
@@ -163,11 +164,14 @@ export const en: Dictionary = {
     fieldService: 'Service',
     fieldMessage: 'Message',
     fieldMessagePlaceholder: 'Briefly tell us what you need',
-    submit: 'Request my appointment',
+    submit: 'Request my consultation',
     statusSending: 'Sending...',
-    statusSuccess: "Done, we'll contact you soon.",
-    statusError: "The email couldn't be sent, but we'll follow up via WhatsApp.",
+    statusSuccess: "We received your request. We'll be in touch soon.",
+    statusError: "We couldn't send your request. Please try again or message us on WhatsApp.",
+    whatsappCta: 'I prefer to message on WhatsApp',
+    whatsappMessage: "Hi, I'd like to book a consultation.",
     services: [
+      { value: 'Valoración inicial (aún no sé qué necesito)', label: "I'm not sure yet, I'd like a consultation" },
       { value: 'Odontología estética', label: 'Cosmetic Dentistry' },
       { value: 'Ortodoncia invisible', label: 'Invisible Orthodontics' },
       { value: 'Implantes dentales', label: 'Dental Implants' },

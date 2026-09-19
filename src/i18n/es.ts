@@ -5,7 +5,7 @@ export const es = {
     specialist: 'La Especialista',
     testimonials: 'Testimonios',
     faq: 'Preguntas',
-    bookCta: 'Agendar cita',
+    bookCta: 'Agenda tu valoración',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Navegación principal',
@@ -34,7 +34,7 @@ export const es = {
     statRatingValue: '4.9',
     statRatingLabel: 'Calificación promedio',
     cardName: 'Dra. Emmanuela Mata',
-    cardRole: 'Cirujana dentista · Céd. Prof.',
+    cardRole: 'Cirujana dentista',
     imageAlt: 'Dra. Emmanuela Mata',
   },
   beforeAfter: {
@@ -140,14 +140,16 @@ export const es = {
         question: '¿Trabajan con seguros dentales?',
         answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
       },
+      // TODO(clienta): sumar respuestas reales sobre dolor/sedación, costos y formas de pago.
       {
-        question: 'Agenda tu cita para valorarte',
-        answer: 'Escríbenos por WhatsApp al 8708-5037 y con gusto te damos todos los detalles.',
+        question: '¿Dónde están y cuál es el horario?',
+        answer:
+          'Estamos 500 metros al norte de la Basílica de Los Ángeles, calle a San Blas. Atendemos de lunes a viernes de 9:00 a 18:00 y los sábados de 9:00 a 12:00.',
       },
     ],
   },
   ctaForm: {
-    heading: 'Reserva tu valoración',
+    heading: 'Agenda tu valoración sin costo',
     paragraph:
       'Cuéntanos qué necesitas y te contactamos el mismo día para encontrar el horario perfecto para ti.',
     whatsappLabel: 'WhatsApp',
@@ -162,11 +164,14 @@ export const es = {
     fieldService: 'Servicio',
     fieldMessage: 'Mensaje',
     fieldMessagePlaceholder: 'Cuéntanos brevemente qué necesitas',
-    submit: 'Solicitar mi cita',
+    submit: 'Solicitar mi valoración',
     statusSending: 'Enviando...',
-    statusSuccess: 'Listo, te contactamos pronto.',
-    statusError: 'No se pudo enviar el correo, pero seguimos por WhatsApp.',
+    statusSuccess: 'Recibimos tu solicitud. Te contactamos pronto.',
+    statusError: 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.',
+    whatsappCta: 'Prefiero escribir por WhatsApp',
+    whatsappMessage: 'Hola, quisiera agendar una valoración.',
     services: [
+      { value: 'Valoración inicial (aún no sé qué necesito)', label: 'Aún no lo sé, quiero una valoración' },
       { value: 'Odontología estética', label: 'Odontología estética' },
       { value: 'Ortodoncia invisible', label: 'Ortodoncia invisible' },
       { value: 'Implantes dentales', label: 'Implantes dentales' },
