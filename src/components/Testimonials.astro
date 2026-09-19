@@ -4,11 +4,11 @@ import { useTranslations } from '../i18n/utils';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="testimonios" class="reveal bg-sand px-6 py-16 lg:py-24">
+<section id="testimonios" class="bg-sand px-6 py-16 lg:py-24">
   <div class="mx-auto flex max-w-[896px] flex-col items-center">
-    <h2 class="text-sm tracking-[3.5px] text-sage-dark uppercase">{t.testimonials.eyebrow}</h2>
+    <h2 class="sr-only">{t.testimonials.heading}</h2>
 
-    <blockquote class="mt-3 text-center font-display text-2xl leading-snug font-light text-ink sm:text-3xl lg:text-4xl">
+    <blockquote class="text-center font-display text-2xl leading-snug font-light text-ink sm:text-3xl lg:text-4xl">
       {t.testimonials.quote}
     </blockquote>
 
@@ -17,10 +17,5 @@ const t = useTranslations(Astro.currentLocale);
       <p class="text-center text-sm text-ink-soft">{t.testimonials.role}</p>
     </div>
 
-    <div class="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
-      <span class="h-2.5 w-8 rounded-full bg-sage"></span>
-      <span class="size-2.5 rounded-full bg-sage/30"></span>
-      <span class="size-2.5 rounded-full bg-sage/30"></span>
-    </div>
   </div>
 </section>

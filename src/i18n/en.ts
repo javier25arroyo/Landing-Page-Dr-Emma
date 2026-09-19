@@ -13,6 +13,7 @@ export const en: Dictionary = {
     mainNav: 'Main navigation',
     mobileNav: 'Mobile menu',
     footerNav: 'Footer links',
+    whatsapp: 'Message us on WhatsApp',
   },
   layout: {
     title: 'Dr. Emmanuela Mata — Trusted Dentistry',
@@ -21,7 +22,6 @@ export const en: Dictionary = {
     skipToContent: 'Skip to content',
   },
   hero: {
-    eyebrow: 'Trusted Dentistry',
     titleLine1: 'Your smile,',
     titleLine2Pre: 'cared for',
     titleLine2Script: 'calmly',
@@ -29,18 +29,12 @@ export const en: Dictionary = {
       "At Dr. Emmanuela Mata's practice, every treatment starts with listening to you. Precise dentistry in a serene setting, designed to help you leave dental fear behind.",
     ctaPrimary: 'Book your consultation',
     ctaSecondary: 'View services',
-    statYearsValue: '12+',
-    statYearsLabel: 'Years of experience',
-    statSmilesValue: '3,400',
-    statSmilesLabel: 'Smiles treated',
-    statRatingValue: '4.9',
-    statRatingLabel: 'Average rating',
+    note: 'Your first consultation is free.',
     cardName: 'Dr. Emmanuela Mata',
     cardRole: 'Dental Surgeon',
     imageAlt: 'Dr. Emmanuela Mata',
   },
   beforeAfter: {
-    eyebrow: 'Results',
     titlePre: 'The before and',
     titleScript: 'after',
     paragraph: 'Drag the divider to compare. Every smile tells its own story of transformation.',
@@ -60,37 +54,33 @@ export const en: Dictionary = {
     ],
   },
   services: {
-    eyebrow: 'Services',
     heading: 'Everything your smile needs, in one place',
-    subheading: 'Clear treatment plans, no surprises, at your own pace.',
+    prev: 'Previous service',
+    next: 'Next service',
+    goTo: 'View service',
     list: [
       {
         n: '01',
-        title: 'Cosmetic Dentistry',
-        text: 'Veneers, whitening, and smile design made to look natural, not artificial.',
-      },
-      {
-        n: '02',
-        title: 'Invisible Orthodontics',
-        text: 'Clear aligners and cosmetic braces with close follow-up at every stage.',
-      },
-      {
-        n: '03',
-        title: 'Dental Implants',
-        text: 'Tooth replacement with titanium implants and custom porcelain crowns.',
-      },
-      {
-        n: '04',
         title: 'General Dentistry',
         text: 'Cleanings, fillings, and preventive checkups in a calm, unhurried setting.',
       },
       {
-        n: '05',
-        title: 'Endodontics',
-        text: 'Root canal treatments with imaging technology to preserve your natural tooth.',
+        n: '02',
+        title: 'Cosmetic Dentistry',
+        text: 'Veneers, whitening, and smile design made to look natural, not artificial.',
       },
       {
-        n: '06',
+        n: '03',
+        title: 'Orthodontics',
+        text: 'Clear aligners and cosmetic braces with close follow-up at every stage.',
+      },
+      {
+        n: '04',
+        title: 'Dental Implants',
+        text: 'Tooth replacement with titanium implants and custom porcelain crowns.',
+      },
+      {
+        n: '05',
         title: 'Wisdom Teeth Surgery',
         text: 'Surgery to remove wisdom teeth with comfortable recovery protocols.',
       },
@@ -108,28 +98,31 @@ export const en: Dictionary = {
     ],
   },
   about: {
-    eyebrow: 'Meet the Specialist',
     heading: 'Warmth, precision, and zero judgment',
     bio1:
       "I'm Emmanuela Mata, a dental surgeon with over twelve years supporting people who — like many — arrived feeling afraid or embarrassed. My approach is simple: explain everything clearly, respect your pace, and treat you the way I'd want to be treated myself.",
     bio2:
-      'I specialized in cosmetic dentistry and rehabilitation to restore function without losing the natural look of each smile.',
+      'What I enjoy most is the cosmetic and restorative side of dentistry: helping every smile look natural and feel like yours. I also spent many years working in dental tourism.',
     imageAlt: 'Dr. Emmanuela Mata',
     credentials: [
-      { title: 'Cosmetic Dentistry', label: 'Specialty' },
+      { title: 'Dental Surgeon', label: 'Profession' },
       { title: 'Universidad Latina de Costa Rica', label: 'Education' },
       { title: 'Licensed', label: 'Certification' },
     ],
+    stats: [
+      { value: '12+', label: 'Years of experience' },
+      { value: '3,400', label: 'Smiles treated' },
+      { value: '4.9', label: 'Average rating' },
+    ],
   },
   testimonials: {
-    eyebrow: 'Testimonials',
+    heading: 'Testimonials',
     quote:
       '"I always dreaded the dentist. With Dr. Emmanuela, it was the first time I left an appointment calm and truly smiling."',
     name: 'Valeria Cordero',
     role: 'Smile design',
   },
   faq: {
-    eyebrow: 'Frequently asked questions',
     heading: 'Before your first visit',
     list: [
       {
@@ -172,11 +165,10 @@ export const en: Dictionary = {
     whatsappMessage: "Hi, I'd like to book a consultation.",
     services: [
       { value: 'Valoración inicial (aún no sé qué necesito)', label: "I'm not sure yet, I'd like a consultation" },
-      { value: 'Odontología estética', label: 'Cosmetic Dentistry' },
-      { value: 'Ortodoncia invisible', label: 'Invisible Orthodontics' },
-      { value: 'Implantes dentales', label: 'Dental Implants' },
       { value: 'Odontología general', label: 'General Dentistry' },
-      { value: 'Endodoncia', label: 'Endodontics' },
+      { value: 'Odontología estética', label: 'Cosmetic Dentistry' },
+      { value: 'Ortodoncia', label: 'Orthodontics' },
+      { value: 'Implantes dentales', label: 'Dental Implants' },
       { value: 'Cirugía terceras molares', label: 'Wisdom Teeth Surgery' },
     ],
   },

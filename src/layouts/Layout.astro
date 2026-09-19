@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { useTranslations } from '../i18n/utils';
 import { getRelativeLocaleUrl } from '../i18n/routing';
+import WhatsappFab from '../components/WhatsappFab.astro';
 
 interface Props {
 	title?: string;
@@ -39,9 +40,6 @@ const enUrl = getRelativeLocaleUrl('en', '');
 			rel="stylesheet"
 			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400&family=Instrument+Sans:wght@400;500&family=Pinyon+Script&display=swap"
 		/>
-		<noscript>
-			<style>.reveal { opacity: 1 !important; transform: none !important; }</style>
-		</noscript>
 	</head>
 	<body>
 		<a
@@ -51,6 +49,7 @@ const enUrl = getRelativeLocaleUrl('en', '');
 			{t.layout.skipToContent}
 		</a>
 		<slot />
+		<WhatsappFab />
 		{locale === 'es' && (
 			<script define:vars={{ enUrl }}>
 				if (!localStorage.getItem('lang-redirect-done')) {
