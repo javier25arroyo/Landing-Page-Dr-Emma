@@ -9,9 +9,9 @@
   --color-sand: #f3eee5;
   --color-brass: #b8975a; /* marco dorado del espejo de recepción; solo decorativo */
 
-  --font-display: "Fraunces", serif;
-  --font-body: "Instrument Sans", sans-serif;
-  --font-script: "Pinyon Script", cursive;
+  --font-display: var(--astro-font-display), serif;
+  --font-body: var(--astro-font-body), sans-serif;
+  --font-script: var(--astro-font-script), cursive;
 }
 
 body {

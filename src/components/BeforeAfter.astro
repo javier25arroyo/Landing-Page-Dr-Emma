@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import BeforeAfterSlider from './islands/BeforeAfterSlider';
 import { useTranslations } from '../i18n/utils';
 
@@ -12,16 +13,27 @@ const sources = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
-const photo = (slug: string, variant: 'antes' | 'despues') => {
-  const { src, width, height } = sources[`../assets/${slug}-${variant}.webp`].default;
-  return { src, width, height };
+const photo = async (slug: string, variant: 'antes' | 'despues') => {
+  const image = await getImage({
+    src: sources[`../assets/${slug}-${variant}.webp`].default,
+    widths: [480, 768, 896],
+    sizes: '(min-width: 896px) 896px, 100vw',
+  });
+  return {
+    src: image.src,
+    srcSet: image.srcSet.attribute,
+    width: Number(image.attributes.width),
+    height: Number(image.attributes.height),
+  };
 };
 
-const cases = t.beforeAfter.cases.map((item) => ({
-  ...item,
-  antes: photo(item.slug, 'antes'),
-  despues: photo(item.slug, 'despues'),
-}));
+const cases = await Promise.all(
+  t.beforeAfter.cases.map(async (item) => ({
+    ...item,
+    antes: await photo(item.slug, 'antes'),
+    despues: await photo(item.slug, 'despues'),
+  })),
+);
 ---
 
 <section class="flex flex-col items-center px-6 py-14 lg:py-20">

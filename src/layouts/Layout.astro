@@ -1,8 +1,11 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { useTranslations } from '../i18n/utils';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 import WhatsappFab from '../components/WhatsappFab.astro';
+import StructuredData from '../components/StructuredData.astro';
+import ogImage from '../assets/recepcion.webp';
 
 interface Props {
 	title?: string;
@@ -19,6 +22,13 @@ const {
 
 const esUrl = getRelativeLocaleUrl('es', '');
 const enUrl = getRelativeLocaleUrl('en', '');
+const site = Astro.site ?? Astro.url;
+const canonicalUrl = Astro.url.href;
+const esAbsoluteUrl = new URL(esUrl, site).href;
+const enAbsoluteUrl = new URL(enUrl, site).href;
+const ogImageUrl = new URL(ogImage.src, site).href;
+const ogLocale = locale === 'es' ? 'es_CR' : 'en_US';
+const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 ---
 
 <!doctype html>
@@ -31,15 +41,27 @@ const enUrl = getRelativeLocaleUrl('en', '');
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
 		<title>{title}</title>
-		<link rel="alternate" hreflang="es" href={esUrl} />
-		<link rel="alternate" hreflang="en" href={enUrl} />
-		<link rel="alternate" hreflang="x-default" href={esUrl} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400&family=Instrument+Sans:wght@400;500&family=Pinyon+Script&display=swap"
-		/>
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="es" href={esAbsoluteUrl} />
+		<link rel="alternate" hreflang="en" href={enAbsoluteUrl} />
+		<link rel="alternate" hreflang="x-default" href={esAbsoluteUrl} />
+		<meta name="theme-color" content="#9da574" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Dra. Emmanuela Mata" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogLocaleAlternate} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<StructuredData />
+		<Font cssVariable="--astro-font-display" preload />
+		<Font cssVariable="--astro-font-body" preload />
+		<Font cssVariable="--astro-font-script" preload />
 	</head>
 	<body>
 		<a

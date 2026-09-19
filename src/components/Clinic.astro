@@ -13,8 +13,8 @@ const t = useTranslations(Astro.currentLocale);
       <Image
         src={reception}
         alt={t.clinic.imageAlt}
-        widths={[576, 1152]}
-        sizes="(min-width: 1024px) 576px, 100vw"
+        widths={[576, 640, 1152]}
+        sizes="(min-width: 1024px) 576px, calc(100vw - 3rem)"
         class="h-full w-full object-cover object-[50%_25%]"
       />
     </div>

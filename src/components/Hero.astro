@@ -47,8 +47,8 @@ const t = useTranslations(Astro.currentLocale);
       <Image
         src={heroPhoto}
         alt={t.hero.imageAlt}
-        widths={[480, 720, 1086]}
-        sizes="(min-width: 1024px) 540px, 90vw"
+        widths={[480, 540, 640, 1086]}
+        sizes="(min-width: 1024px) 540px, min(calc(100vw - 3rem), 520px)"
         loading="eager"
         fetchpriority="high"
         class="relative block h-auto w-full"
