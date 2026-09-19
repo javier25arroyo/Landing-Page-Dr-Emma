@@ -1,6 +1,6 @@
 # Dra. Emmanuela Mata — Odontología de confianza
 
-> Landing page de la Dra. Emmanuela Mata, cirujana dentista en Cartago, Costa Rica. Odontología estética, ortodoncia invisible, implantes, endodoncia, odontología general y cirugía de terceras molares.
+> Landing page de la Dra. Emmanuela Mata, cirujana dentista en Cartago, Costa Rica. Odontología general, odontología estética, ortodoncia, implantes dentales y cirugía de terceras molares.
 
 El contenido es HTML estático, legible sin ejecutar JavaScript.
 
