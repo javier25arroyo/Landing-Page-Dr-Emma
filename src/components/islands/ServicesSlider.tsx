@@ -8,7 +8,7 @@ interface Props {
 }
 
 const arrow =
-  'flex size-11 items-center justify-center rounded-full border border-sage-dark/30 text-ink transition-colors enabled:hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-40';
+  'flex size-11 items-center justify-center rounded-full border border-sage-dark/30 text-ink transition-colors not-aria-disabled:hover:bg-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-disabled:opacity-40';
 
 export default function ServicesSlider({ lang }: Props) {
   const t = useTranslations(lang);
@@ -80,7 +80,7 @@ export default function ServicesSlider({ lang }: Props) {
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-4">
-        <button type="button" onClick={() => step(-1)} disabled={index === 0} aria-label={t.services.prev} className={arrow}>
+        <button type="button" onClick={() => step(-1)} aria-disabled={index === 0} aria-label={t.services.prev} className={arrow}>
           <CaretLeftIcon weight="thin" size={20} aria-hidden="true" />
         </button>
 
@@ -104,7 +104,7 @@ export default function ServicesSlider({ lang }: Props) {
         <button
           type="button"
           onClick={() => step(1)}
-          disabled={index === list.length - 1}
+          aria-disabled={index === list.length - 1}
           aria-label={t.services.next}
           className={arrow}
         >

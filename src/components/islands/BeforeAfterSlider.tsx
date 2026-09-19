@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { ArrowsHorizontalIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { useTranslations, type Locale } from '../../i18n/utils';
@@ -22,6 +22,8 @@ interface Props {
   cases: Case[];
 }
 
+const SIZES = '(min-width: 896px) 896px, 100vw';
+
 export default function BeforeAfterSlider({ lang, cases }: Props) {
   const t = useTranslations(lang);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -30,6 +32,18 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
   const dragging = useRef(false);
 
   const current = cases[index];
+
+  // Warm the cache for every case so switching never waits on the network.
+  useEffect(() => {
+    for (const c of cases) {
+      for (const photo of [c.antes, c.despues]) {
+        const img = new Image();
+        img.sizes = SIZES;
+        img.srcset = photo.srcSet;
+        img.src = photo.src;
+      }
+    }
+  }, [cases]);
 
   const goTo = (i: number) => {
     setIndex((i + cases.length) % cases.length);
@@ -89,7 +103,7 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
           key={`${current.slug}-despues`}
           src={current.despues.src}
           srcSet={current.despues.srcSet}
-          sizes="(min-width: 896px) 896px, 100vw"
+          sizes={SIZES}
           width={current.despues.width}
           height={current.despues.height}
           alt={`${t.beforeAfter.altAfter} — ${current.label}`}
@@ -110,7 +124,7 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
             key={`${current.slug}-antes`}
             src={current.antes.src}
             srcSet={current.antes.srcSet}
-            sizes="(min-width: 896px) 896px, 100vw"
+            sizes={SIZES}
             width={current.antes.width}
             height={current.antes.height}
             alt={`${t.beforeAfter.altBefore} — ${current.label}`}
@@ -156,7 +170,7 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
           <CaretLeftIcon weight="thin" size={20} aria-hidden="true" />
         </button>
 
-        <p className="min-w-44 text-center text-sm tracking-[1.2px] text-ink-soft uppercase">
+        <p aria-live="polite" className="min-w-44 text-center text-sm tracking-[1.2px] text-ink-soft uppercase">
           {current.label}
         </p>
 

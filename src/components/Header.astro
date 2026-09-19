@@ -27,7 +27,7 @@ const links = [
       <Image src={logo} alt="Dra. Emmanuela Mata" height={44} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
     </a>
 
-    <nav class="hidden items-center gap-8 md:flex" aria-label={t.nav.mainNav}>
+    <nav class="hidden items-center gap-8 lg:flex" aria-label={t.nav.mainNav}>
       {links.map((link) => (
         <a href={link.href} class="text-sm text-ink-soft transition-colors hover:text-ink">
           {link.label}
@@ -53,7 +53,7 @@ const links = [
       <button
         type="button"
         id="menu-toggle"
-        class="group relative flex size-11 items-center justify-center rounded-full text-ink md:hidden"
+        class="group relative flex size-11 items-center justify-center rounded-full text-ink lg:hidden"
         aria-expanded="false"
         aria-controls="menu-movil"
         aria-label={t.nav.openMenu}
@@ -78,7 +78,7 @@ const links = [
 
   <nav
     id="menu-movil"
-    class="grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:hidden"
+    class="grid overflow-hidden transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:hidden"
     style="grid-template-rows: 0fr"
     aria-label={t.nav.mobileNav}
     inert
