@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import mainPhoto from '../assets/main.webp';
 import { useTranslations } from '../i18n/utils';
 
@@ -10,12 +10,21 @@ const t = useTranslations(Astro.currentLocale);
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-14 lg:grid-cols-2">
     <div class="relative">
       <div class="overflow-hidden rounded-[32px] bg-sage/30">
-        <Image
+        {/* El recorte 472:500 se hace en el pipeline de Astro, no con object-cover:
+            así el navegador no descarga el 30% del retrato que el CSS descartaba. */}
+        <Picture
           src={mainPhoto}
           alt={t.about.imageAlt}
-          widths={[472, 640, 944]}
+          formats={['avif']}
+          fallbackFormat="webp"
+          width={1087}
+          height={1151}
+          fit="cover"
+          position="top"
+          widths={[472, 640, 704, 1087]}
           sizes="(min-width: 1024px) 548px, calc(100vw - 3rem)"
-          class="aspect-[472/500] w-full object-cover object-top"
+          pictureAttributes={{ class: 'block' }}
+          class="aspect-[472/500] w-full object-cover"
         />
       </div>
       <p class="absolute bottom-[-24px] left-1/2 -translate-x-1/2 font-script text-5xl text-sage-dark sm:text-6xl">

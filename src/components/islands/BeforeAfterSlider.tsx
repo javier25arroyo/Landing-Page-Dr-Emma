@@ -33,17 +33,35 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
 
   const current = cases[index];
 
-  // Warm the cache for every case so switching never waits on the network.
+  // Warm only the neighbouring cases, and only once the browser is idle.
+  // Preloading all eight fought for bandwidth with the pair actually on
+  // screen, which got worse once the srcset gained the retina widths.
   useEffect(() => {
-    for (const c of cases) {
-      for (const photo of [c.antes, c.despues]) {
-        const img = new Image();
-        img.sizes = SIZES;
-        img.srcset = photo.srcSet;
-        img.src = photo.src;
+    if (cases.length < 2) return;
+    const neighbours = new Set([
+      (index + 1) % cases.length,
+      (index - 1 + cases.length) % cases.length,
+    ]);
+    neighbours.delete(index);
+
+    const warm = () => {
+      for (const i of neighbours) {
+        for (const photo of [cases[i].antes, cases[i].despues]) {
+          const img = new Image();
+          img.sizes = SIZES;
+          img.srcset = photo.srcSet;
+          img.src = photo.src;
+        }
       }
+    };
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const handle = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => window.cancelIdleCallback?.(handle);
     }
-  }, [cases]);
+    const timer = window.setTimeout(warm, 500);
+    return () => window.clearTimeout(timer);
+  }, [cases, index]);
 
   const goTo = (i: number) => {
     setIndex((i + cases.length) % cases.length);

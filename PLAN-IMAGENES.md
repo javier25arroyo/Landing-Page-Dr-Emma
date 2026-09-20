@@ -1,5 +1,37 @@
 # Plan para mejorar las imágenes
 
+> **Estado:** implementado todo lo que se resuelve con código (bloques 1 a 10).
+> Quedan abiertos los dos puntos que dependen de fotografía nueva.
+>
+> | # | Bloque | Estado |
+> |---|---|---|
+> | 1 | Escalón de 704w en hero, clínica y About | hecho |
+> | 2 | Tope de antes/después subido a la resolución nativa | hecho |
+> | 3 | Logo vectorizado a SVG con viewBox ajustado | hecho |
+> | 4 | Precarga limitada a casos vecinos y diferida a idle | hecho |
+> | 5 | Recorte de recepción y de About movido al servidor | hecho |
+> | 6 | Tarjeta OG propia de 1200x630, por idioma | hecho |
+> | 7 | JSON-LD con recortes 1:1, 4:3 y 16:9 | hecho |
+> | 8 | `icon.svg`, manifest e iconos 192/512/maskable | hecho |
+> | 9 | Textos alternativos y semántica del logo | hecho |
+> | 10 | AVIF en las tres fotos grandes | hecho |
+> | 11 | Recuperar los másters sin pérdida | **pendiente: depende del fotógrafo** |
+> | 12 | Re-fotografiar `carillas_dentales` y `coronas_dentales` | **pendiente: necesita sesión de fotos** |
+>
+> **Resultado medido** (teléfono de 390 px con DPR 2, ruta crítica):
+> 336 kB → **75 kB con AVIF** (−78%), 137 kB en navegadores sin AVIF (−59%).
+> El build en frío pasa de ~12 s a ~25 s por el costo de codificar AVIF.
+>
+> Los assets derivados se regeneran con `pnpm assets`
+> (ver `scripts/build-assets.mjs`). Los másters de fotografía viven en
+> `src/assets/` y `src/assets/casos/`; lo que está junto a ellos con el mismo
+> nombre es derivado y se puede borrar y reconstruir.
+>
+> Lo que sigue abajo es el análisis original, que se conserva porque explica
+> **por qué** de cada cambio y qué medición lo respalda.
+
+---
+
 Auditoría de los 14 archivos de imagen del sitio (12 en `src/assets/`, 2 en `public/`),
 medida sobre un `pnpm build` real. Las cifras de peso salen de `dist/_astro/` y de
 re-codificaciones hechas con el mismo `sharp` que usa Astro.
@@ -287,3 +319,37 @@ de verdad importa y es el único que no se resuelve con código.
 - `Testimonials.astro` cita a Valeria Cordero sin foto ni rostro.
 - No hay ninguna imagen del consultorio en sí, solo de la recepción. Quien tiene miedo al
   dentista quiere ver la sala donde lo van a atender.
+
+
+---
+
+## Decisiones tomadas durante la implementación
+
+- **No se tocó el color de ningún antes/después.** Corregir a ojo el balance
+  de blancos de un "después" clínico, sin una referencia neutra en la toma,
+  sería fabricar un resultado en vez de corregir la captura. El desajuste de
+  temperatura entre antes y después se arregla re-fotografiando (punto 12).
+
+- **No se escribieron descripciones por caso en el `alt`.** Habría que
+  afirmar qué mejoró en cada tratamiento, y en dos de los cuatro pares eso no
+  se sostiene mirando las fotos. Esas descripciones van con las fotos nuevas.
+
+- **Los recortes de artefactos se aplicaron por par, no por imagen.** Recortar
+  cada foto por su cuenta habría dejado el antes y el después aún más
+  desalineados entre sí.
+
+- **La caja de la sección Clínica pasó de `h-[380px]` a `aspect-3/2`.** Con
+  altura fija, ninguna proporción de recorte sirve a la vez para el móvil
+  (caja vertical) y el escritorio (caja horizontal): el navegador terminaba
+  estirando o descartando pixeles. Con proporción fija, el recorte del máster
+  y la caja coinciden en todos los anchos. En escritorio la altura queda en
+  384 px en vez de 380; en móvil la foto pasa de 380 px a ~228 px de alto.
+
+- **El logo quedó en `currentColor` sobre `text-ink`.** Pasa de `#060606` a
+  `#2f3320`, que es el color de texto del sitio. A ese tamaño la diferencia no
+  se percibe y unifica la marca con la paleta. Si se prefiere negro puro, es
+  cambiar `text-ink` en los cuatro componentes.
+
+- **La tarjeta OG es funcional, no una pieza de diseño.** Usa la tipografía de
+  la marca y la foto que ya existía. Si hay una tarjeta diseñada, se reemplaza
+  el WebP y se borra `ogCards()` del script.
