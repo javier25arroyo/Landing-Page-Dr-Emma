@@ -1,7 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { ListIcon, XIcon } from '@phosphor-icons/react/ssr';
-import logo from '../assets/logo-02.png';
+import Logo from '../assets/logo.svg';
 import { useTranslations } from '../i18n/utils';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 
@@ -23,8 +22,8 @@ const links = [
 
 <header class="sticky top-0 z-50 border-b border-black/5 bg-cream/85 backdrop-blur">
   <div class="mx-auto flex max-w-[1152px] items-center justify-between gap-3 px-6 py-4">
-    <a href="#top" class="-ml-2 flex items-center px-2">
-      <Image src={logo} alt="Dra. Emmanuela Mata" height={44} densities={[1, 2]} loading="eager" class="h-11 w-auto" />
+    <a href="#top" aria-label={t.nav.home} class="-ml-2 flex items-center px-2">
+      <Logo height={44} aria-hidden="true" class="h-11 w-auto text-ink" />
     </a>
 
     <nav class="hidden items-center gap-8 lg:flex" aria-label={t.nav.mainNav}>

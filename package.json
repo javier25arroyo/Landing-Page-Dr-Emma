@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "assets": "node scripts/build-assets.mjs",
     "test": "node --test \"src/**/*.test.ts\""
   },
   "dependencies": {

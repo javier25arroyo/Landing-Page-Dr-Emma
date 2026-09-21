@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-02.png';
-import reception from '../assets/recepcion.webp';
+import { Picture } from 'astro:assets';
+import Logo from '../assets/logo.svg';
+import reception from '../assets/recepcion-wide.webp';
 import { useTranslations } from '../i18n/utils';
 
 const t = useTranslations(Astro.currentLocale);
@@ -9,18 +9,21 @@ const t = useTranslations(Astro.currentLocale);
 
 <section id="clinica" class="bg-sand px-6 py-14 lg:py-20">
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
-    <div class="h-[380px] overflow-hidden rounded-[32px]">
-      <Image
+    <div class="aspect-3/2 overflow-hidden rounded-[32px]">
+      <Picture
         src={reception}
         alt={t.clinic.imageAlt}
-        widths={[576, 640, 1152]}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[576, 704, 1086]}
         sizes="(min-width: 1024px) 576px, calc(100vw - 3rem)"
-        class="h-full w-full object-cover object-[50%_25%]"
+        pictureAttributes={{ class: 'block h-full w-full' }}
+        class="h-full w-full object-cover"
       />
     </div>
 
     <div>
-      <Image src={logo} alt="" height={80} densities={[1, 2]} class="h-20 w-auto" />
+      <Logo height={80} aria-hidden="true" class="h-20 w-auto text-ink" />
       <h2 class="mt-8 font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
         {t.clinic.heading}
       </h2>

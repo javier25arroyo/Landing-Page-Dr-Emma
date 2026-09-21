@@ -10,6 +10,7 @@ export const en: Dictionary = {
     bookCta: 'Book a consultation',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
+    home: 'Home',
     mainNav: 'Main navigation',
     mobileNav: 'Mobile menu',
     footerNav: 'Footer links',
@@ -31,7 +32,7 @@ export const en: Dictionary = {
     note: 'Your consultation is with Dr. Emmanuela Mata herself.',
     cardName: 'Dr. Emmanuela Mata',
     cardRole: 'Dental Surgeon',
-    imageAlt: 'Dr. Emmanuela Mata',
+    imageAlt: 'Dr. Emmanuela Mata, smiling, in green scrubs',
   },
   beforeAfter: {
     titlePre: 'The before and',
@@ -102,7 +103,7 @@ export const en: Dictionary = {
       "I'm Emmanuela Mata, a dental surgeon with over twelve years supporting people who — like many — arrived feeling afraid or embarrassed. My approach is simple: explain everything clearly, respect your pace, and treat you the way I'd want to be treated myself.",
     bio2:
       'What I enjoy most is the cosmetic and restorative side of dentistry: helping every smile look natural and feel like yours. I also spent many years working in dental tourism.',
-    imageAlt: 'Dr. Emmanuela Mata',
+    imageAlt: 'Dr. Emmanuela Mata with her arms crossed, in green scrubs',
     credentials: [
       { title: 'Dental Surgeon', label: 'Profession' },
       { title: 'Universidad Latina de Costa Rica', label: 'Education' },

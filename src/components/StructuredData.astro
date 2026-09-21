@@ -1,4 +1,5 @@
 ---
+import { getImage } from 'astro:assets';
 import reception from '../assets/recepcion.webp';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 import { useTranslations } from '../i18n/utils';
@@ -7,12 +8,31 @@ const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
 const site = Astro.site ?? Astro.url;
 
+// Google pide para `image` proporciones 1:1, 4:3 y 16:9, no un retrato 3:4.
+// Antes se pasaba `reception.src` crudo, lo que además obligaba a emitir una
+// copia byte a byte del máster solo para nombrarla aquí.
+//
+// También recomienda 1200 px de ancho como mínimo: el máster mide 1086, así
+// que se queda corto. Se arregla solo cuando llegue el original sin pérdida
+// del fotógrafo; escalar hacia arriba no agregaría detalle.
+const ratios = [
+  { width: 1086, height: 1086 },
+  { width: 1086, height: 814 },
+  { width: 1086, height: 611 },
+];
+const images = await Promise.all(
+  ratios.map(async ({ width, height }) => {
+    const image = await getImage({ src: reception, width, height, fit: 'cover', position: 'top' });
+    return new URL(image.src, site).href;
+  }),
+);
+
 const dentist = {
   '@context': 'https://schema.org',
   '@type': 'Dentist',
   name: 'Dra. Emmanuela Mata',
   url: new URL(getRelativeLocaleUrl(locale, ''), site).href,
-  image: new URL(reception.src, site).href,
+  image: images,
   telephone: '+506 8708-5037',
   address: {
     '@type': 'PostalAddress',

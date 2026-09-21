@@ -8,6 +8,7 @@ export const es = {
     bookCta: 'Agenda tu valoración',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
+    home: 'Inicio',
     mainNav: 'Navegación principal',
     mobileNav: 'Menú móvil',
     footerNav: 'Enlaces del pie de página',
@@ -29,7 +30,7 @@ export const es = {
     note: 'Tu valoración la hace la propia Dra. Emmanuela Mata.',
     cardName: 'Dra. Emmanuela Mata',
     cardRole: 'Cirujana dentista',
-    imageAlt: 'Dra. Emmanuela Mata',
+    imageAlt: 'La Dra. Emmanuela Mata, sonriendo, en ambo quirúrgico verde',
   },
   beforeAfter: {
     titlePre: 'El antes y el',
@@ -101,7 +102,7 @@ export const es = {
       'Soy Emmanuela Mata, cirujana dentista con más de doce años acompañando a personas que —como muchas— llegaban con miedo o vergüenza. Mi forma de trabajar es simple: explicar todo con claridad, respetar tus tiempos y tratarte como me gustaría que me trataran a mí.',
     bio2:
       'Lo que más disfruto es la parte estética y restauradora: lograr que cada sonrisa se vea natural y se sienta tuya. También trabajé muchos años en turismo dental.',
-    imageAlt: 'Dra. Emmanuela Mata',
+    imageAlt: 'La Dra. Emmanuela Mata de brazos cruzados, en ambo quirúrgico verde',
     credentials: [
       { title: 'Cirujana dentista', label: 'Profesión' },
       { title: 'Universidad Latina de Costa Rica', label: 'Formación' },
