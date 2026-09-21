@@ -17,9 +17,9 @@ export const en: Dictionary = {
     whatsapp: 'Message us on WhatsApp',
   },
   layout: {
-    title: 'Dr. Emmanuela Mata — Trusted Dentistry',
+    title: 'Dr. Emmanuela Mata — Dentist in Cartago, Costa Rica',
     description:
-      'Cosmetic dentistry, orthodontics, and implants in a calm, welcoming space. Book your consultation with Dr. Emmanuela Mata.',
+      'Cosmetic dentistry, orthodontics, implants and wisdom tooth surgery in Cartago, Costa Rica. Book your consultation with Dr. Emmanuela Mata.',
     skipToContent: 'Skip to content',
   },
   hero: {

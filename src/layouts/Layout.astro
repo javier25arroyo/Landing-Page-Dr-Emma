@@ -49,6 +49,7 @@ const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 		<title>{title}</title>
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="alternate" hreflang="es" href={esAbsoluteUrl} />
@@ -72,6 +73,7 @@ const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 		<meta name="twitter:image" content={ogImageUrl} />
 		<meta name="twitter:image:alt" content={title} />
 		<StructuredData />
+		{/* All three preloads stay: without the script one, "calma" swaps in late and the hero shifts (CLS 0 → 0.17, measured). */}
 		<Font cssVariable="--astro-font-display" preload />
 		<Font cssVariable="--astro-font-body" preload />
 		<Font cssVariable="--astro-font-script" preload />
@@ -85,15 +87,5 @@ const ogLocaleAlternate = locale === 'es' ? 'en_US' : 'es_CR';
 		</a>
 		<slot />
 		<WhatsappFab />
-		{locale === 'es' && (
-			<script define:vars={{ enUrl }}>
-				if (!localStorage.getItem('lang-redirect-done')) {
-					localStorage.setItem('lang-redirect-done', '1');
-					if (navigator.language?.toLowerCase().startsWith('en')) {
-						location.replace(enUrl + location.hash);
-					}
-				}
-			</script>
-		)}
 	</body>
 </html>

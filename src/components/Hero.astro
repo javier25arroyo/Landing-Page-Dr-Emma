@@ -9,10 +9,10 @@ import { whatsappUrl } from '../lib/contact';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="top" class="relative isolate overflow-hidden bg-sage">
+<section id="top" aria-labelledby="hero-titulo" class="relative isolate overflow-hidden bg-sage">
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 gap-x-12 px-6 lg:grid-cols-[1.1fr_1fr]">
     <div class="self-center py-14 lg:py-14">
-      <h1 class="font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-[1.02] font-light tracking-[-0.02em] text-ink">
+      <h1 id="hero-titulo" class="font-display text-[clamp(2.75rem,8vw,5.5rem)] leading-[1.02] font-light tracking-[-0.02em] text-ink">
         {t.hero.titleLine1}
         <br />
         {t.hero.titleLine2Pre}

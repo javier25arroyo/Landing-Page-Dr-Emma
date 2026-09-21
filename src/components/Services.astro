@@ -6,9 +6,9 @@ const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
 ---
 
-<section id="servicios" class="px-6 py-14 lg:py-20">
+<section id="servicios" aria-labelledby="servicios-titulo" class="px-6 py-14 lg:py-20">
   <div class="mx-auto max-w-[1152px]">
-    <h2 class="font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
+    <h2 id="servicios-titulo" class="font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
       {t.services.heading}
     </h2>
 

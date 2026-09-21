@@ -7,7 +7,7 @@ import { useTranslations } from '../i18n/utils';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="clinica" class="bg-sand px-6 py-14 lg:py-20">
+<section id="clinica" aria-labelledby="clinica-titulo" class="bg-sand px-6 py-14 lg:py-20">
   <div class="mx-auto grid max-w-[1152px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
     <div class="aspect-3/2 overflow-hidden rounded-[32px]">
       <Picture
@@ -24,7 +24,7 @@ const t = useTranslations(Astro.currentLocale);
 
     <div>
       <Logo height={80} aria-hidden="true" class="h-20 w-auto text-ink" />
-      <h2 class="mt-8 font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
+      <h2 id="clinica-titulo" class="mt-8 font-display text-4xl leading-tight font-light text-ink lg:text-5xl">
         {t.clinic.heading}
       </h2>
       <p class="mt-5 max-w-md text-ink">

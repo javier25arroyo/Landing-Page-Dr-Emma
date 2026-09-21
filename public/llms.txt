@@ -1,14 +1,29 @@
-# Dra. Emmanuela Mata — Odontología de confianza
+# Dra. Emmanuela Mata — Dentista en Cartago, Costa Rica
 
-> Landing page de la Dra. Emmanuela Mata, cirujana dentista en Cartago, Costa Rica. Odontología general, odontología estética, ortodoncia, implantes dentales y cirugía de terceras molares.
-
-El contenido es HTML estático, legible sin ejecutar JavaScript.
+> Clínica dental de la Dra. Emmanuela Mata, cirujana dentista con más de doce años de experiencia, en Cartago, Costa Rica. Página de una sola pantalla, HTML estático legible sin JavaScript, en español e inglés.
 
 ## Páginas
 - [Español (principal)](https://javier25arroyo.github.io/Landing-Page-Dr-Emma/): servicios, antes/después, la clínica, la especialista, testimonios, preguntas frecuentes y formulario de cita.
 - [English](https://javier25arroyo.github.io/Landing-Page-Dr-Emma/en/): same content in English.
 
-## Contacto
-- WhatsApp: +506 8708-5037
+## Servicios
+- Odontología general: limpiezas, resinas y revisiones preventivas.
+- Odontología estética: carillas, blanqueamiento y diseño de sonrisa.
+- Ortodoncia: alineadores transparentes y brackets estéticos.
+- Implantes dentales: implantes de titanio y coronas de porcelana a la medida.
+- Cirugía de terceras molares (cordales).
+
+## Cómo pedir una cita
+La primera cita se llama valoración: la propia Dra. Emmanuela Mata evalúa qué necesita la persona. Hay dos canales, con el mismo peso:
+- WhatsApp: +506 8708-5037 (https://wa.me/50687085037). La clínica confirma el espacio el mismo día.
+- Formulario de la sección `#cita` de la página (nombre, teléfono, servicio y mensaje opcional). El formulario está expuesto como herramienta WebMCP `request-appointment` y espera la confirmación de la persona antes de enviarse.
+
+## Ubicación y horario
 - Dirección: 500 mts N de la Basílica de Los Ángeles, calle a San Blas, Cartago, Costa Rica
-- Horario: Lun–Vie 9:00–18:00, Sáb 9:00–12:00
+- Horario: lunes a viernes 9:00–18:00, sábados 9:00–12:00
+- Instagram: https://www.instagram.com/dra.emmanuela_mata/
+- Facebook: https://www.facebook.com/vidadental.cr
+
+## Preguntas frecuentes
+- ¿Me va a doler? No. La Dra. explica cada paso para que todo el proceso sea tranquilo.
+- ¿Tienen sedación? Sí. Se conversa con la Dra. en la valoración.

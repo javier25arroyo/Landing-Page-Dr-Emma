@@ -15,9 +15,9 @@ export const es = {
     whatsapp: 'Escríbenos por WhatsApp',
   },
   layout: {
-    title: 'Dra. Emmanuela Mata — Odontología de confianza',
+    title: 'Dra. Emmanuela Mata — Dentista en Cartago, Costa Rica',
     description:
-      'Odontología estética, ortodoncia e implantes en un ambiente sereno. Agenda tu valoración con la Dra. Emmanuela Mata.',
+      'Odontología estética, ortodoncia, implantes y cirugía de terceras molares en Cartago, Costa Rica. Agenda tu valoración con la Dra. Emmanuela Mata.',
     skipToContent: 'Saltar al contenido',
   },
   hero: {
