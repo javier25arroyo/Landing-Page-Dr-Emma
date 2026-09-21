@@ -1,25 +1,56 @@
 ---
+import { getImage } from 'astro:assets';
 import reception from '../assets/recepcion.webp';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 import { useTranslations } from '../i18n/utils';
+import { whatsappUrl } from '../lib/contact';
 
 const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
 const site = Astro.site ?? Astro.url;
 
+// Google pide para `image` proporciones 1:1, 4:3 y 16:9, no un retrato 3:4.
+// Antes se pasaba `reception.src` crudo, lo que además obligaba a emitir una
+// copia byte a byte del máster solo para nombrarla aquí.
+//
+// También recomienda 1200 px de ancho como mínimo: el máster mide 1086, así
+// que se queda corto. Se arregla solo cuando llegue el original sin pérdida
+// del fotógrafo; escalar hacia arriba no agregaría detalle.
+const ratios = [
+  { width: 1086, height: 1086 },
+  { width: 1086, height: 814 },
+  { width: 1086, height: 611 },
+];
+const images = await Promise.all(
+  ratios.map(async ({ width, height }) => {
+    const image = await getImage({ src: reception, width, height, fit: 'cover', position: 'top' });
+    return new URL(image.src, site).href;
+  }),
+);
+
+// Un solo @id por entidad, siempre anclado a la URL en español, para que la
+// versión en inglés apunte al mismo negocio en vez de declarar uno distinto.
+const pageUrl = new URL(getRelativeLocaleUrl(locale, ''), site).href;
+const businessId = `${new URL(getRelativeLocaleUrl('es', ''), site).href}#clinica`;
+const websiteId = `${new URL(getRelativeLocaleUrl('es', ''), site).href}#sitio`;
+
 const dentist = {
-  '@context': 'https://schema.org',
   '@type': 'Dentist',
+  '@id': businessId,
   name: 'Dra. Emmanuela Mata',
-  url: new URL(getRelativeLocaleUrl(locale, ''), site).href,
-  image: new URL(reception.src, site).href,
-  telephone: '+506 8708-5037',
+  url: pageUrl,
+  image: images,
+  logo: new URL(`${import.meta.env.BASE_URL}icon-512.png`, site).href,
+  telephone: '+50687085037',
+  medicalSpecialty: 'Dentistry',
   address: {
     '@type': 'PostalAddress',
     streetAddress: t.ctaForm.addressValue,
     addressLocality: 'Cartago',
+    addressRegion: 'Cartago',
     addressCountry: 'CR',
   },
+  areaServed: { '@type': 'City', name: 'Cartago' },
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -34,15 +65,45 @@ const dentist = {
       closes: '12:00',
     },
   ],
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'reservations',
+    telephone: '+50687085037',
+    url: whatsappUrl(t.ctaForm.whatsappMessage),
+  },
+  // Sin precios a propósito: la Valoración nunca se presenta con costo.
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: t.services.heading,
+    itemListElement: t.services.list.map((service) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: service.title, description: service.text },
+    })),
+  },
+  potentialAction: {
+    '@type': 'ReserveAction',
+    target: { '@type': 'EntryPoint', urlTemplate: `${pageUrl}#cita`, actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'] },
+    result: { '@type': 'Reservation', name: t.nav.bookCta },
+  },
   sameAs: [
     'https://www.instagram.com/dra.emmanuela_mata/',
     'https://www.facebook.com/vidadental.cr',
   ],
 };
 
+const website = {
+  '@type': 'WebSite',
+  '@id': websiteId,
+  name: 'Dra. Emmanuela Mata',
+  url: new URL(getRelativeLocaleUrl('es', ''), site).href,
+  inLanguage: ['es', 'en'],
+  publisher: { '@id': businessId },
+};
+
 const faqPage = {
-  '@context': 'https://schema.org',
   '@type': 'FAQPage',
+  inLanguage: locale,
+  isPartOf: { '@id': websiteId },
   mainEntity: t.faq.list.map((item) => ({
     '@type': 'Question',
     name: item.question,
@@ -51,5 +112,4 @@ const faqPage = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(dentist)} />
-<script type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [dentist, website, faqPage] })} />

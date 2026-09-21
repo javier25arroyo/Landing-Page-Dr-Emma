@@ -4,9 +4,9 @@ import { useTranslations } from '../i18n/utils';
 const t = useTranslations(Astro.currentLocale);
 ---
 
-<section id="testimonios" class="bg-sand px-6 py-16 lg:py-24">
+<section id="testimonios" aria-labelledby="testimonios-titulo" class="bg-sand px-6 py-16 lg:py-24">
   <div class="mx-auto flex max-w-[896px] flex-col items-center">
-    <h2 class="sr-only">{t.testimonials.heading}</h2>
+    <h2 id="testimonios-titulo" class="sr-only">{t.testimonials.heading}</h2>
 
     <blockquote class="text-center font-display text-2xl leading-snug font-light text-ink sm:text-3xl lg:text-4xl">
       {t.testimonials.quote}

@@ -66,3 +66,14 @@ section[id] {
     animation: none;
   }
 }
+
+/* WebMCP: shows the visitor which form an agent is filling and which button awaits their review. */
+form:tool-form-active {
+  outline: 2px dashed var(--color-sage-dark);
+  outline-offset: 6px;
+}
+
+button:tool-submit-active {
+  outline: 2px dashed var(--color-ink);
+  outline-offset: 3px;
+}
