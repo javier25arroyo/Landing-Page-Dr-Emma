@@ -53,7 +53,7 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
 
       <form
         id="cta-form"
-        action={FORM_ENDPOINT}
+        action={FORM_ENDPOINT || undefined}
         method="POST"
         toolname="request-appointment"
         tooldescription="Request a first appointment (valoración) or a specific dental service with Dra. Emmanuela Mata in Cartago, Costa Rica. Sends the visitor's name, phone and an optional message to the clinic, which confirms by phone or WhatsApp. The visitor reviews and confirms before it is sent."
@@ -61,6 +61,7 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
         data-sending={t.ctaForm.statusSending}
         data-success={t.ctaForm.statusSuccess}
         data-error={t.ctaForm.statusError}
+        data-unavailable={t.ctaForm.statusUnavailable}
       >
         <input type="hidden" name="_subject" value="Nueva solicitud de cita - Vida Dental" />
         <input type="hidden" name="_template" value="table" />
@@ -133,6 +134,7 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
 
         <button
           type="submit"
+          disabled={!FORM_ENDPOINT}
           class="mt-5 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {t.ctaForm.submit}
@@ -148,7 +150,13 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
           {t.ctaForm.whatsappCta}
         </a>
 
-        <p id="cta-form-status" role="status" class="mt-3 text-center text-sm text-ink-soft empty:mt-0"></p>
+        <p
+          id="cta-form-status"
+          role="status"
+          class="mt-3 text-center text-sm text-ink-soft empty:mt-0"
+        >
+          {!FORM_ENDPOINT ? t.ctaForm.statusUnavailable : ''}
+        </p>
       </form>
     </div>
   </div>

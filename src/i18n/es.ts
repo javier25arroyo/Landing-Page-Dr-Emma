@@ -165,6 +165,7 @@ export const es = {
     statusSending: 'Enviando...',
     statusSuccess: 'Recibimos tu solicitud. Te contactamos pronto.',
     statusError: 'No pudimos enviar tu solicitud. Inténtalo de nuevo o escríbenos por WhatsApp.',
+    statusUnavailable: 'El formulario estará disponible cuando se configure el servicio de correo. Puedes escribirnos por WhatsApp.',
     whatsappCta: 'Prefiero escribir por WhatsApp',
     whatsappMessage: 'Hola, quisiera agendar una valoración.',
     services: [

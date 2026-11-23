@@ -166,6 +166,7 @@ export const en: Dictionary = {
     statusSending: 'Sending...',
     statusSuccess: "We received your request. We'll be in touch soon.",
     statusError: "We couldn't send your request. Please try again or message us on WhatsApp.",
+    statusUnavailable: 'The form will be available once the email service is configured. You can message us on WhatsApp.',
     whatsappCta: 'I prefer to message on WhatsApp',
     whatsappMessage: "Hi, I'd like to book a consultation.",
     services: [

@@ -31,7 +31,11 @@ const year = new Date().getFullYear();
           {link.label}
         </a>
       ))}
-      <a href={otherLocaleUrl} class="px-2 py-3 text-sm text-ink-soft hover:text-ink" aria-label={otherLocaleAriaLabel}>
+      <a
+        href={otherLocaleUrl}
+        class="px-2 py-3 text-sm text-ink-soft hover:text-ink"
+        aria-label={otherLocaleAriaLabel}
+      >
         {otherLocaleLabel}
       </a>
     </nav>

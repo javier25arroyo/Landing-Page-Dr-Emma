@@ -48,3 +48,13 @@ Todos los comandos se ejecutan desde la raíz del proyecto:
 | `pnpm preview` | Previsualiza la compilación de producción |
 | `pnpm test` | Ejecuta las pruebas |
 | `pnpm astro -- --help` | Muestra la ayuda de Astro CLI |
+
+## Configurar el formulario de solicitudes
+
+El formulario usa FormSubmit y necesita el alias público generado por ese servicio. Antes de activar el sitio en producción, crea un archivo `.env` en la raíz del proyecto con:
+
+```dotenv
+PUBLIC_FORMSUBMIT_ENDPOINT=https://formsubmit.co/ajax/tu-alias-real
+```
+
+No incluyas la dirección de correo directamente en el código. Reinicia el servidor de desarrollo después de modificar `.env`.
