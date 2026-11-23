@@ -1,43 +1,50 @@
-# Astro Starter Kit: Minimal
+# Landing Page - Dra. Emmanuela Mata
 
-```sh
-pnpm create astro@latest -- --template minimal
+Sitio web desarrollado con Astro para la clínica dental de la Dra. Emmanuela Mata.
+
+## Requisitos
+
+- Node.js 22.18.0 o una versión posterior.
+- pnpm.
+
+En Windows, PowerShell puede instalar pnpm mediante Corepack (incluido con Node.js):
+
+```powershell
+corepack enable
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Iniciar el proyecto desde PowerShell
 
-## 🚀 Project Structure
+Abre PowerShell y ejecuta los siguientes comandos desde el directorio donde quieras guardar el proyecto:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+git clone https://github.com/javier25arroyo/Landing-Page-Dr-Emma.git
+cd .\Landing-Page-Dr-Emma
+pnpm install
+pnpm dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Si el proyecto ya fue clonado, entra a su carpeta y ejecuta únicamente:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```powershell
+cd "D:\GitHub\Trabajo.Freelance\Landing-Page-Dr-Emma"
+pnpm install
+pnpm dev
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+El servidor local estará disponible en `http://localhost:4321/Landing-Page-Dr-Emma/`.
 
-## 🧞 Commands
+Para detener el servidor, presiona `Ctrl+C` en la terminal.
 
-All commands are run from the root of the project, from a terminal:
+## Comandos disponibles
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando | Acción |
+| :--- | :--- |
+| `pnpm install` | Instala las dependencias |
+| `pnpm dev` | Inicia el servidor de desarrollo en `http://localhost:4321/Landing-Page-Dr-Emma/` |
+| `pnpm build` | Genera la compilación de producción en `dist/` |
+| `pnpm preview` | Previsualiza la compilación de producción |
+| `pnpm test` | Ejecuta las pruebas |
+| `pnpm astro -- --help` | Muestra la ayuda de Astro CLI |
