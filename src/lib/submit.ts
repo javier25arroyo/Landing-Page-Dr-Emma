@@ -11,7 +11,10 @@ export async function submitRequest(
       body: JSON.stringify(data),
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!response.ok) return false;
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      return false;
+    }
     const body = await response.json().catch(() => null);
     return body?.success !== false && body?.success !== 'false';
   } catch {

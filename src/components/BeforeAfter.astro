@@ -28,11 +28,14 @@ const photo = async (slug: string, variant: 'antes' | 'despues') => {
 };
 
 const cases = await Promise.all(
-  t.beforeAfter.cases.map(async (item) => ({
-    ...item,
-    antes: await photo(item.slug, 'antes'),
-    despues: await photo(item.slug, 'despues'),
-  })),
+  t.beforeAfter.cases.map(async (item) => {
+    const reversed = item.slug === 'carillas_dentales';
+    return {
+      ...item,
+      antes: await photo(item.slug, reversed ? 'despues' : 'antes'),
+      despues: await photo(item.slug, reversed ? 'antes' : 'despues'),
+    };
+  }),
 );
 ---
 

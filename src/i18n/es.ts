@@ -3,7 +3,6 @@ export const es = {
     services: 'Servicios',
     clinic: 'Clínica',
     specialist: 'La Especialista',
-    testimonials: 'Testimonios',
     faq: 'Preguntas',
     bookCta: 'Agenda tu valoración',
     openMenu: 'Abrir menú',
