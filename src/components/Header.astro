@@ -15,14 +15,13 @@ const links = [
   { href: '#servicios', label: t.nav.services },
   { href: '#clinica', label: t.nav.clinic },
   { href: '#la-dra', label: t.nav.specialist },
-  { href: '#testimonios', label: t.nav.testimonials },
   { href: '#preguntas', label: t.nav.faq },
 ];
 ---
 
 <header class="sticky top-0 z-50 border-b border-black/5 bg-cream/85 backdrop-blur">
   <div class="mx-auto flex max-w-[1152px] items-center justify-between gap-3 px-6 py-4">
-    <a href="#top" aria-label={t.nav.home} class="-ml-2 flex items-center px-2">
+    <a href="#top" aria-label={t.nav.home} aria-current="page" class="-ml-2 flex items-center px-2">
       <Logo height={44} aria-hidden="true" class="h-11 w-auto text-ink" />
     </a>
 
@@ -93,7 +92,11 @@ const links = [
           </li>
         ))}
         <li>
-          <a href={otherLocaleUrl} class="block py-3 text-ink-soft" aria-label={otherLocaleAriaLabel}>
+          <a
+            href={otherLocaleUrl}
+            class="block py-3 text-ink-soft"
+            aria-label={otherLocaleAriaLabel}
+          >
             {otherLocaleLabel}
           </a>
         </li>

@@ -1,43 +1,83 @@
-# Astro Starter Kit: Minimal
+# Landing Page - Dra. Emmanuela Mata
 
-```sh
-pnpm create astro@latest -- --template minimal
+Sitio web desarrollado con Astro para la clínica dental de la Dra. Emmanuela Mata.
+
+## Requisitos
+
+- Node.js 22.18.0 o una versión posterior.
+- pnpm.
+
+En Windows, PowerShell puede instalar pnpm mediante Corepack (incluido con Node.js):
+
+```powershell
+corepack enable
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Iniciar el proyecto desde PowerShell
 
-## 🚀 Project Structure
+Abre PowerShell y ejecuta los siguientes comandos desde el directorio donde quieras guardar el proyecto:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```powershell
+git clone https://github.com/javier25arroyo/Landing-Page-Dr-Emma.git
+cd .\Landing-Page-Dr-Emma
+pnpm install
+pnpm dev
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Si el proyecto ya fue clonado, entra a su carpeta y ejecuta únicamente:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+```powershell
+cd "D:\GitHub\Trabajo.Freelance\Landing-Page-Dr-Emma"
+pnpm install
+pnpm dev
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+El servidor local estará disponible en `http://localhost:4321/`.
 
-## 🧞 Commands
+Para detener el servidor, presiona `Ctrl+C` en la terminal.
 
-All commands are run from the root of the project, from a terminal:
+## Comandos disponibles
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-## 👀 Want to learn more?
+| Comando | Acción |
+| :--- | :--- |
+| `pnpm install` | Instala las dependencias |
+| `pnpm dev` | Inicia el servidor de desarrollo en `http://localhost:4321/` |
+| `pnpm build` | Genera la compilación de producción en `dist/` |
+| `pnpm preview` | Previsualiza la compilación con el runtime de Cloudflare |
+| `pnpm deploy` | Compila y despliega en Cloudflare Workers |
+| `pnpm test` | Ejecuta las pruebas |
+| `pnpm astro -- --help` | Muestra la ayuda de Astro CLI |
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Configurar el formulario y despliegue en Cloudflare
+
+El formulario envía las solicitudes a `POST /api/solicitud`, verifica **Cloudflare Turnstile** y entrega el correo a la doctora mediante **Cloudflare Email Service** (`env.EMAIL.send`).
+
+### 1. Variables locales
+
+Copia las plantillas de ejemplo en la raíz del proyecto (ambos archivos están ignorados en git):
+
+```powershell
+Copy-Item .env.example .env
+Copy-Item .dev.vars.example .dev.vars
+```
+
+- En `.env`: configura `PUBLIC_SITE_URL` (tu dominio) y `PUBLIC_TURNSTILE_SITEKEY`.
+- En `.dev.vars`: configura `DOCTOR_EMAIL`, `SENDER_EMAIL`, `TURNSTILE_SECRET` y `TURNSTILE_HOSTNAMES=localhost,127.0.0.1`.
+
+No incluyas direcciones de correo ni secretos directamente en el código. Reinicia el servidor después de modificar `.env` o `.dev.vars`.
+
+### 2. Puesta en marcha en Cloudflare (producción)
+
+1. Conecta el dominio de Namecheap a Cloudflare DNS cambiando los nameservers.
+2. Activa **Email Service → Email Sending** en ese dominio (`pnpm exec wrangler email sending enable tudominio.com`) para agregar los registros SPF y DKIM automáticamente.
+3. Registra y verifica el correo de destino de la doctora en Cloudflare (`pnpm exec wrangler email routing addresses create doctora@ejemplo.com`).
+4. Crea un widget de **Turnstile** en Cloudflare para tu dominio (y `localhost` para pruebas locales) y guarda las variables secretas en producción:
+
+```powershell
+pnpm exec wrangler secret put DOCTOR_EMAIL
+pnpm exec wrangler secret put SENDER_EMAIL
+pnpm exec wrangler secret put TURNSTILE_SECRET
+pnpm exec wrangler secret put TURNSTILE_HOSTNAMES
+```

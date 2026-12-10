@@ -14,6 +14,7 @@ _Avoid_: Consulta gratuita, valoración gratis, revisión
 
 **Solicitud de cita**:
 Petición de la Visitante para agendar una Valoración o un servicio, enviada por cualquiera de los dos Canales de contacto.
+Por el Formulario llega por correo a la Dra.; por WhatsApp llega a su chat. En ambos casos la atiende la clínica.
 _Avoid_: Reserva, lead, conversión
 
 **Canal de contacto**:

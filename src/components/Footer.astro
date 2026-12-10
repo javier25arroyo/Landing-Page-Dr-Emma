@@ -15,7 +15,6 @@ const links = [
   { href: '#servicios', label: t.nav.services },
   { href: '#clinica', label: t.nav.clinic },
   { href: '#la-dra', label: t.nav.specialist },
-  { href: '#testimonios', label: t.nav.testimonials },
   { href: '#preguntas', label: t.nav.faq },
 ];
 const year = new Date().getFullYear();
@@ -31,7 +30,11 @@ const year = new Date().getFullYear();
           {link.label}
         </a>
       ))}
-      <a href={otherLocaleUrl} class="px-2 py-3 text-sm text-ink-soft hover:text-ink" aria-label={otherLocaleAriaLabel}>
+      <a
+        href={otherLocaleUrl}
+        class="px-2 py-3 text-sm text-ink-soft hover:text-ink"
+        aria-label={otherLocaleAriaLabel}
+      >
         {otherLocaleLabel}
       </a>
     </nav>
