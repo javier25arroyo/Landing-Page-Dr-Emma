@@ -1,13 +1,18 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
+import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://javier25arroyo.github.io',
-  base: '/Landing-Page-Dr-Emma/',
+  site: process.env.PUBLIC_SITE_URL || 'https://javier25arroyo.github.io',
+  base: process.env.ASTRO_BASE || '/',
+  session: false,
+  adapter: cloudflare({
+    imageService: 'compile',
+  }),
   i18n: {
     locales: ['es', 'en'],
     defaultLocale: 'es',

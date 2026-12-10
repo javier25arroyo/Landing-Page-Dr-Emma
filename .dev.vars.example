@@ -1,0 +1,7 @@
+# Local Wrangler / Cloudflare runtime secrets (do NOT commit .dev.vars)
+# For production, set each of these with: pnpm exec wrangler secret put <NAME>
+
+DOCTOR_EMAIL=doctora@ejemplo.com
+SENDER_EMAIL=citas@tudominio.com
+TURNSTILE_SECRET=
+TURNSTILE_HOSTNAMES=localhost,127.0.0.1

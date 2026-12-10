@@ -1,15 +1,18 @@
 ---
 import { CaretDownIcon, ClockIcon, MapPinIcon, WhatsappLogoIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from '../i18n/utils';
-import { FORM_ENDPOINT, whatsappUrl } from '../lib/contact';
+import { FORM_ENDPOINT, TURNSTILE_SITEKEY, whatsappUrl } from '../lib/contact';
 
 const locale = Astro.currentLocale ?? 'es';
 const t = useTranslations(locale);
 
+const isFormConfigured = Boolean(FORM_ENDPOINT && TURNSTILE_SITEKEY);
 const waHref = whatsappUrl(t.ctaForm.whatsappMessage);
 // ponytail: search by text, so the pin is approximate. Swap for the clinic's own Maps share link when the client sends it.
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('500 m norte de la Basílica de Los Ángeles, calle a San Blas, Cartago, Costa Rica')}`;
 const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underline';
+const fieldClass =
+  'mt-1.5 min-h-12 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-base text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark user-invalid:border-red-700 user-invalid:bg-red-50/40';
 ---
 
 <section id="cita" aria-labelledby="cita-titulo" class="px-6 pb-16 lg:pb-24">
@@ -53,7 +56,8 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
 
       <form
         id="cta-form"
-        action={FORM_ENDPOINT || undefined}
+        aria-labelledby="cita-titulo"
+        action={isFormConfigured ? FORM_ENDPOINT : undefined}
         method="POST"
         toolname="request-appointment"
         tooldescription="Request a first appointment (valoración) or a specific dental service with Dra. Emmanuela Mata in Cartago, Costa Rica. Sends the visitor's name, phone and an optional message to the clinic, which confirms by phone or WhatsApp. The visitor reviews and confirms before it is sent."
@@ -63,50 +67,61 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
         data-error={t.ctaForm.statusError}
         data-unavailable={t.ctaForm.statusUnavailable}
       >
-        <input type="hidden" name="_subject" value="Nueva solicitud de cita - Vida Dental" />
-        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="locale" value={locale} />
         <input
           type="text"
           name="_honey"
           class="hidden"
           style="display:none"
           tabindex="-1"
+          aria-hidden="true"
           autocomplete="off"
           toolparamdescription="Anti-spam trap. Always leave empty."
         />
 
-        <label class="block">
-          <span class="text-sm text-ink-soft">{t.ctaForm.fieldName}</span>
+        <div>
+          <label for="cita-nombre" class="block text-sm text-ink-soft">
+            {t.ctaForm.fieldName} <span aria-hidden="true">*</span>
+          </label>
           <input
+            id="cita-nombre"
             type="text"
             name="nombre"
             autocomplete="name"
+            enterkeyhint="next"
+            aria-invalid="false"
             required
             placeholder={t.ctaForm.fieldNamePlaceholder}
-            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
+            class={fieldClass}
           />
-        </label>
+        </div>
 
         <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <label class="block">
-            <span class="text-sm text-ink-soft">{t.ctaForm.fieldPhone}</span>
+          <div>
+            <label for="cita-telefono" class="block text-sm text-ink-soft">
+              {t.ctaForm.fieldPhone} <span aria-hidden="true">*</span>
+            </label>
             <input
+              id="cita-telefono"
               type="tel"
               name="telefono"
               autocomplete="tel"
               inputmode="tel"
+              enterkeyhint="next"
+              aria-invalid="false"
               required
               placeholder="8888 8888"
-              class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
+              class={fieldClass}
             />
-          </label>
+          </div>
 
-          <label class="block">
-            <span class="text-sm text-ink-soft">{t.ctaForm.fieldService}</span>
+          <div>
+            <label for="cita-servicio" class="block text-sm text-ink-soft">{t.ctaForm.fieldService}</label>
             <span class="relative mt-1.5 block">
               <select
+                id="cita-servicio"
                 name="servicio"
-                class="w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-ink focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
+                class="min-h-12 w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-base text-ink focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
               >
                 {t.ctaForm.services.map((service) => (
                   <option value={service.value}>{service.label}</option>
@@ -119,23 +134,34 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
                 aria-hidden="true"
               />
             </span>
-          </label>
+          </div>
         </div>
 
-        <label class="mt-4 block">
-          <span class="text-sm text-ink-soft">{t.ctaForm.fieldMessage}</span>
+        <div class="mt-4">
+          <label for="cita-mensaje" class="block text-sm text-ink-soft">{t.ctaForm.fieldMessage}</label>
           <textarea
+            id="cita-mensaje"
             name="mensaje"
             rows={3}
+            enterkeyhint="done"
             placeholder={t.ctaForm.fieldMessagePlaceholder}
-            class="mt-1.5 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
+            class={fieldClass}
           ></textarea>
-        </label>
+        </div>
+
+        {isFormConfigured && (
+          <div
+            id="cta-turnstile"
+            class="mt-4 min-h-[65px]"
+            data-sitekey={TURNSTILE_SITEKEY}
+            data-language={locale}
+          ></div>
+        )}
 
         <button
           type="submit"
-          disabled={!FORM_ENDPOINT}
-          class="mt-5 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-60"
+          disabled={!isFormConfigured}
+          class="mt-5 min-h-12 w-full rounded-full bg-ink py-3.5 text-sm font-medium text-cream transition-colors hover:bg-ink/85 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {t.ctaForm.submit}
         </button>
@@ -144,7 +170,7 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-black/15 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5"
+          class="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-black/15 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5"
         >
           <WhatsappLogoIcon weight="thin" size={20} aria-hidden="true" />
           {t.ctaForm.whatsappCta}
@@ -153,9 +179,10 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
         <p
           id="cta-form-status"
           role="status"
+          aria-live="polite"
           class="mt-3 text-center text-sm text-ink-soft empty:mt-0"
         >
-          {!FORM_ENDPOINT ? t.ctaForm.statusUnavailable : ''}
+          {!isFormConfigured ? t.ctaForm.statusUnavailable : ''}
         </p>
       </form>
     </div>
@@ -165,11 +192,87 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
 <script>
   import { submitRequest } from '../lib/submit';
 
+  type TurnstileApi = {
+    render: (
+      container: HTMLElement,
+      options: { sitekey: string; action: string; theme?: 'light' | 'dark' | 'auto'; language?: string },
+    ) => string;
+    reset: (widgetId: string) => void;
+  };
+
+  const turnstileWindow = window as Window & { turnstile?: TurnstileApi };
   const form = document.querySelector<HTMLFormElement>('#cta-form');
   const status = document.getElementById('cta-form-status');
   const submit = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const turnstileContainer = document.getElementById('cta-turnstile');
 
-  form?.addEventListener('input', () => {
+  let widgetId: string | undefined;
+  let scriptRequested = false;
+
+  const renderWidget = () => {
+    if (!turnstileContainer || !turnstileWindow.turnstile || widgetId !== undefined) return;
+    const sitekey = turnstileContainer.dataset.sitekey;
+    if (!sitekey) return;
+    widgetId = turnstileWindow.turnstile.render(turnstileContainer, {
+      sitekey,
+      action: 'appointment',
+      theme: 'light',
+      language: turnstileContainer.dataset.language ?? 'es',
+    });
+  };
+
+  const ensureTurnstileLoaded = () => {
+    if (!turnstileContainer) return;
+    if (turnstileWindow.turnstile) {
+      renderWidget();
+      return;
+    }
+    if (scriptRequested) return;
+    scriptRequested = true;
+    const script = document.createElement('script');
+    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async = true;
+    script.defer = true;
+    script.addEventListener('load', renderWidget, { once: true });
+    document.head.appendChild(script);
+  };
+
+  if (turnstileContainer && form) {
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            ensureTurnstileLoaded();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '400px' },
+      );
+      observer.observe(form);
+    } else {
+      ensureTurnstileLoaded();
+    }
+    form.addEventListener('focusin', ensureTurnstileLoaded, { once: true });
+  }
+
+  const syncAriaInvalid = (target: EventTarget | null) => {
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) {
+      return;
+    }
+    if (target.type === 'hidden' || target.getAttribute('aria-hidden') === 'true') return;
+    target.setAttribute('aria-invalid', target.matches(':user-invalid') ? 'true' : 'false');
+  };
+
+  form?.addEventListener('blur', (event) => syncAriaInvalid(event.target), true);
+  form?.addEventListener('invalid', (event) => syncAriaInvalid(event.target), true);
+  form?.addEventListener('reset', () => {
+    setTimeout(() => {
+      form.querySelectorAll('input, select, textarea').forEach((el) => syncAriaInvalid(el));
+    });
+  });
+
+  form?.addEventListener('input', (event) => {
+    syncAriaInvalid(event.target);
     if (status && submit && !submit.disabled) status.textContent = '';
   });
 
@@ -178,16 +281,31 @@ const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underli
     if (!status || !submit || submit.disabled) return;
 
     submit.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    // Avoid noisy live-region speech for transient loading text; announce only the outcome.
+    status.setAttribute('aria-live', 'off');
     status.textContent = form.dataset.sending ?? '';
+
     const outcome = (async () => {
-      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-      const sent = await submitRequest(form.action, data);
-      submit.disabled = false;
-      // Input is kept on failure so the visitor can retry without retyping.
-      if (!sent) return form.dataset.error ?? '';
-      form.reset();
-      return form.dataset.success ?? '';
-    })().then((text) => (status.textContent = text));
+      try {
+        const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+        const sent = await submitRequest(form.action, data);
+        // Input is kept on failure so the visitor can retry without retyping.
+        if (!sent) return form.dataset.error ?? '';
+        form.reset();
+        return form.dataset.success ?? '';
+      } finally {
+        submit.disabled = false;
+        form.removeAttribute('aria-busy');
+        if (widgetId !== undefined) {
+          turnstileWindow.turnstile?.reset(widgetId);
+        }
+      }
+    })().then((text) => {
+      status.setAttribute('aria-live', 'polite');
+      status.textContent = text;
+      return text;
+    });
 
     // WebMCP: an agent gets the outcome back instead of a page navigation.
     const agent = event as SubmitEvent & { agentInvoked?: boolean; respondWith?: (result: Promise<string>) => void };

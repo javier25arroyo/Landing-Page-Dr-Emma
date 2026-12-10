@@ -1,10 +1,10 @@
 export const whatsappUrl = (message: string) =>
   `https://wa.me/50687085037?text=${encodeURIComponent(message)}`;
 
-const configuredEndpoint =
-  (import.meta.env?.PUBLIC_FORMSUBMIT_ENDPOINT as string | undefined)?.trim() ?? '';
+const base = import.meta.env?.BASE_URL ?? '/';
+const normalizedBase = base.endsWith('/') ? base : `${base}/`;
 
-export const FORM_ENDPOINT =
-  /^https:\/\/formsubmit\.co\/ajax\/[A-Za-z0-9_-]+$/.test(configuredEndpoint)
-    ? configuredEndpoint
-    : '';
+export const FORM_ENDPOINT = `${normalizedBase}api/solicitud`;
+
+export const TURNSTILE_SITEKEY =
+  (import.meta.env?.PUBLIC_TURNSTILE_SITEKEY as string | undefined)?.trim() ?? '';
