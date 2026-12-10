@@ -5,7 +5,6 @@ export const en: Dictionary = {
     services: 'Services',
     clinic: 'Clinic',
     specialist: 'The Specialist',
-    testimonials: 'Testimonials',
     faq: 'FAQ',
     bookCta: 'Book a consultation',
     openMenu: 'Open menu',
