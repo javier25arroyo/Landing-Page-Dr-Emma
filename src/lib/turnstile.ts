@@ -57,7 +57,10 @@ export async function verifyTurnstileToken({
       body: form,
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!response.ok) return false;
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      return false;
+    }
 
     const result = (await response.json()) as {
       success?: unknown;
