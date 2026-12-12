@@ -7,8 +7,7 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://javier25arroyo.github.io',
-  base: process.env.ASTRO_BASE || '/',
+  site: process.env.PUBLIC_SITE_URL,
   session: false,
   adapter: cloudflare({
     imageService: 'compile',

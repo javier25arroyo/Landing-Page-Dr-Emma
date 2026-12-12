@@ -68,7 +68,7 @@ export default function ServicesSlider({ lang }: Props) {
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${list.length}`}
-            className="w-[86%] shrink-0 snap-start py-12 pl-4 lg:w-full lg:flex lg:items-baseline lg:gap-16 lg:py-16"
+            className="w-[86%] shrink-0 snap-start py-12 pl-4 lg:w-full lg:flex lg:items-baseline lg:justify-center lg:gap-16 lg:py-16"
           >
             <p aria-hidden="true" className="font-display text-6xl font-light text-sage-dark lg:w-44 lg:text-8xl">
               {service.n}

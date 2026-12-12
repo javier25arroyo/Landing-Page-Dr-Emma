@@ -70,6 +70,8 @@ No incluyas direcciones de correo ni secretos directamente en el código. Reinic
 
 ### 2. Puesta en marcha en Cloudflare (producción)
 
+> El sitio ya no se publica en GitHub Pages: todo el despliegue es en Cloudflare Workers. `PUBLIC_SITE_URL` y `PUBLIC_TURNSTILE_SITEKEY` se leen en el **build**, así que deben estar definidas en el entorno donde corre `pnpm deploy` (o como *build variables* si conectas el repo en Workers Builds).
+
 1. Conecta el dominio de Namecheap a Cloudflare DNS cambiando los nameservers.
 2. Activa **Email Service → Email Sending** en ese dominio (`pnpm exec wrangler email sending enable tudominio.com`) para agregar los registros SPF y DKIM automáticamente.
 3. Registra y verifica el correo de destino de la doctora en Cloudflare (`pnpm exec wrangler email routing addresses create doctora@ejemplo.com`).
