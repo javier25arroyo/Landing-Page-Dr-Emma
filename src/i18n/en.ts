@@ -152,6 +152,7 @@ export const en: Dictionary = {
     whatsappLabel: 'WhatsApp',
     addressLabel: 'Address',
     addressValue: '500m north of the Basílica de los Ángeles, on the road to San Blas',
+    wazeLabel: 'Get directions with Waze',
     hoursLabel: 'Hours',
     hoursWeekday: 'Mon – Fri · 9:00 – 18:00',
     hoursSaturday: 'Sat · 9:00 – 12:00',

@@ -151,6 +151,7 @@ export const es = {
     whatsappLabel: 'WhatsApp',
     addressLabel: 'Dirección',
     addressValue: '500 mts N de la Basílica de Los Ángeles, calle a San Blas',
+    wazeLabel: 'Cómo llegar con Waze',
     hoursLabel: 'Horario',
     hoursWeekday: 'Lun – Vie · 9:00 – 18:00',
     hoursSaturday: 'Sáb · 9:00 – 12:00',
