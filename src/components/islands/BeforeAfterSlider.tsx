@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, MotionConfig } from 'motion/react';
 import { ArrowsHorizontalIcon, CaretLeftIcon, CaretRightIcon } from '@phosphor-icons/react';
 import { useTranslations, type Locale } from '../../i18n/utils';
 
@@ -77,8 +76,9 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
   };
 
   const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.button !== 0) return;
     dragging.current = true;
-    (e.target as Element).setPointerCapture(e.pointerId);
+    e.currentTarget.setPointerCapture(e.pointerId);
     updateFromClientX(e.clientX);
   };
 
@@ -87,7 +87,8 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
     updateFromClientX(e.clientX);
   };
 
-  const handlePointerUp = () => {
+  // pointercancel fires when the browser takes a vertical touch gesture to scroll the page.
+  const stopDragging = () => {
     dragging.current = false;
   };
 
@@ -109,13 +110,16 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
+      {/* touch-pan-y: a vertical swipe over the photo still scrolls the page; only the handle claims every touch. */}
       <div
         ref={containerRef}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        className="relative aspect-[7/3] w-full touch-none overflow-hidden rounded-[32px] bg-ink/5 select-none"
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onLostPointerCapture={stopDragging}
+        className="relative aspect-[7/3] w-full touch-pan-y overflow-hidden rounded-[32px] bg-ink/5 select-none"
       >
         <img
           key={`${current.slug}-despues`}
@@ -161,8 +165,7 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
           style={{ left: `${position}%` }}
         >
           <div className="h-full w-0.5 bg-cream/80 shadow-[0_1px_3px_rgba(0,0,0,0.1)]" />
-          <motion.div
-            whileTap={{ scale: 1.1 }}
+          <div
             role="slider"
             tabIndex={0}
             aria-label={t.beforeAfter.sliderAriaLabel}
@@ -171,10 +174,10 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
             aria-valuenow={Math.round(position)}
             aria-valuetext={`${Math.round(position)}%`}
             onKeyDown={handleKeyDown}
-            className="absolute flex size-11 items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 outline-offset-4 focus-visible:outline-2 focus-visible:outline-ink md:size-10"
+            className="absolute flex size-11 touch-none items-center justify-center rounded-full border-[1.6px] border-cream bg-sage shadow-lg shadow-black/10 outline-offset-4 transition-transform focus-visible:outline-2 focus-visible:outline-ink active:scale-110 motion-reduce:transition-none md:size-10"
           >
             <ArrowsHorizontalIcon weight="thin" size={22} className="text-ink" aria-hidden="true" />
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -218,6 +221,6 @@ export default function BeforeAfterSlider({ lang, cases }: Props) {
           </button>
         ))}
       </div>
-    </MotionConfig>
+    </>
   );
 }

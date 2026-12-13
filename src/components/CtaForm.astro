@@ -12,7 +12,7 @@ const waHref = whatsappUrl(t.ctaForm.whatsappMessage);
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('500 m norte de la Basílica de Los Ángeles, calle a San Blas, Cartago, Costa Rica')}`;
 const linkClass = 'py-2 underline-offset-4 hover:underline focus-visible:underline';
 const fieldClass =
-  'mt-1.5 min-h-12 w-full rounded-xl border border-black/12 bg-cream px-4 py-3 text-base text-ink placeholder:text-ink/50 focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark user-invalid:border-red-700 user-invalid:bg-red-50/40';
+  'mt-1.5 min-h-12 w-full rounded-xl border border-sage-dark bg-cream px-4 py-3 text-base text-ink placeholder:text-ink-soft focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark user-invalid:border-red-700 user-invalid:bg-red-50/40';
 ---
 
 <section id="cita" aria-labelledby="cita-titulo" class="px-6 pb-16 lg:pb-24">
@@ -121,7 +121,7 @@ const fieldClass =
               <select
                 id="cita-servicio"
                 name="servicio"
-                class="min-h-12 w-full appearance-none rounded-xl border border-black/12 bg-cream py-3 pr-10 pl-4 text-base text-ink focus:border-sage focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
+                class="min-h-12 w-full appearance-none rounded-xl border border-sage-dark bg-cream py-3 pr-10 pl-4 text-base text-ink focus:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage-dark"
               >
                 {t.ctaForm.services.map((service) => (
                   <option value={service.value}>{service.label}</option>

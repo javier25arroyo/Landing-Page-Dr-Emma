@@ -1,5 +1,5 @@
 ---
-import FaqAccordion from './islands/FaqAccordion';
+import { MinusIcon, PlusIcon } from '@phosphor-icons/react/ssr';
 import { useTranslations } from '../i18n/utils';
 
 const locale = Astro.currentLocale ?? 'es';
@@ -12,8 +12,75 @@ const t = useTranslations(locale);
       {t.faq.heading}
     </h2>
 
-    <div class="mt-12">
-      <FaqAccordion client:visible lang={locale} />
+    <div class="mt-12 border-t border-b border-black/10">
+      {t.faq.list.map((faq, index) => (
+        <div class="border-b border-black/10 last:border-b-0">
+          <h3>
+            <button
+              type="button"
+              commandfor={`faq-${index}`}
+              command="--toggle"
+              aria-expanded={index === 0 ? 'true' : 'false'}
+              class="group flex w-full items-center justify-between py-5 text-left"
+            >
+              <span class="font-display text-xl font-light text-ink">{faq.question}</span>
+              <span class="ml-4 shrink-0 text-sage-dark">
+                <PlusIcon weight="thin" size={24} className="group-aria-expanded:hidden" aria-hidden="true" />
+                <MinusIcon weight="thin" size={24} className="hidden group-aria-expanded:block" aria-hidden="true" />
+              </span>
+            </button>
+          </h3>
+          {/* Astro treats `hidden` as a boolean attribute and would drop "until-found", so the closed panels carry it as a literal. */}
+          {index === 0 ? (
+            <div id={`faq-${index}`} class="faq-panel">
+              <p class="pb-6 text-ink-soft">{faq.answer}</p>
+            </div>
+          ) : (
+            <div id={`faq-${index}`} class="faq-panel" hidden="until-found">
+              <p class="pb-6 text-ink-soft">{faq.answer}</p>
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   </div>
 </section>
+
+<noscript>
+  <style is:inline>
+    .faq-panel[hidden] { display: block !important; content-visibility: visible !important; block-size: auto !important; }
+  </style>
+</noscript>
+
+<script>
+  const toggle = (button: Element | null, panel: Element | null) => {
+    if (!button || !panel) return;
+    const wasClosed = panel.hasAttribute('hidden');
+    if (wasClosed) panel.removeAttribute('hidden');
+    else panel.setAttribute('hidden', 'until-found');
+    button.setAttribute('aria-expanded', String(wasClosed));
+  };
+
+  if (Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+    // Command events do not bubble, hence capture.
+    document.addEventListener(
+      'command',
+      (event) => {
+        const { command, source } = event as Event & { command: string; source: Element };
+        if (command === '--toggle') toggle(source, event.target as Element);
+      },
+      { capture: true },
+    );
+  } else {
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest('[command="--toggle"]');
+      if (button) toggle(button, document.getElementById(button.getAttribute('commandfor') ?? ''));
+    });
+  }
+
+  // Find-in-page opens a panel by itself: mirror that into its trigger.
+  document.addEventListener('beforematch', (event) => {
+    const { id } = event.target as Element;
+    if (id) document.querySelector(`[commandfor="${CSS.escape(id)}"]`)?.setAttribute('aria-expanded', 'true');
+  });
+</script>
