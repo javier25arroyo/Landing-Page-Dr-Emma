@@ -1,9 +1,13 @@
 // @ts-check
+import { existsSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@astrojs/react';
+
+// Astro does not load .env into process.env for this file; values already in the environment win.
+if (existsSync('.env')) process.loadEnvFile('.env');
 
 // https://astro.build/config
 export default defineConfig({
