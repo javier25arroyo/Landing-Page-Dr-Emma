@@ -3,8 +3,8 @@
 > Clínica dental de la Dra. Emmanuela Mata, cirujana dentista con más de doce años de experiencia, en Cartago, Costa Rica. Página de una sola pantalla, HTML estático legible sin JavaScript, en español e inglés.
 
 ## Páginas
-- [Español (principal)](https://javier25arroyo.github.io/Landing-Page-Dr-Emma/): servicios, antes/después, la clínica, la especialista, testimonios, preguntas frecuentes y formulario de cita.
-- [English](https://javier25arroyo.github.io/Landing-Page-Dr-Emma/en/): same content in English.
+- [Español (principal)](https://draemmacr.com/): servicios, antes/después, la clínica, la especialista, preguntas frecuentes y formulario de cita.
+- [English](https://draemmacr.com/en/): same content in English.
 
 ## Servicios
 - Odontología general: limpiezas, resinas y revisiones preventivas.

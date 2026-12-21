@@ -24,7 +24,7 @@ export const es = {
     titleLine2Pre: 'cuidada con',
     titleLine2Script: 'calma',
     paragraph:
-      'En el consultorio de la Dra. Emmanuela Mata cada tratamiento empieza por escucharte. Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al dentista.',
+      'En el consultorio de la Dra. Emmanuela Mata, en Cartago, cada tratamiento empieza por escucharte. Odontología precisa en un ambiente sereno, pensado para que dejes atrás el miedo al dentista.',
     ctaPrimary: 'Agenda tu valoración',
     note: 'Tu valoración la hace la propia Dra. Emmanuela Mata.',
     cardName: 'Dra. Emmanuela Mata',
@@ -180,8 +180,8 @@ export const es = {
   langSwitcher: {
     esLabel: 'ES',
     enLabel: 'EN',
-    esAriaLabel: 'Español',
-    enAriaLabel: 'English',
+    esAriaLabel: 'ES, Español',
+    enAriaLabel: 'EN, English',
   },
 };
 

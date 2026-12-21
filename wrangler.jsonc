@@ -1,7 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "landing-page-dr-emma",
+  // Client's account (Vidadentalcr@gmail.com), so deploys never land in a personal account.
+  "account_id": "f9fa4c9813cd7edd67ae20801bf83dcf",
   "compatibility_date": "2026-12-01",
+  "routes": [
+    { "pattern": "draemmacr.com", "custom_domain": true },
+    { "pattern": "www.draemmacr.com", "custom_domain": true }
+  ],
   "compatibility_flags": ["nodejs_compat"],
   "main": "@astrojs/cloudflare/entrypoints/server",
   "assets": {

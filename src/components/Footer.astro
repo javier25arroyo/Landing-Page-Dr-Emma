@@ -34,6 +34,8 @@ const year = new Date().getFullYear();
         href={otherLocaleUrl}
         class="px-2 py-3 text-sm text-ink-soft hover:text-ink"
         aria-label={otherLocaleAriaLabel}
+        hreflang={otherLocale}
+        lang={otherLocale}
       >
         {otherLocaleLabel}
       </a>
@@ -60,7 +62,7 @@ const year = new Date().getFullYear();
       </a>
       <p class="ml-2 text-sm text-ink-soft">
         © {year} Dra. Emmanuela Mata
-        <span class="block text-xs">
+        <span class="block text-xs" lang="en">
           Design by
           <a
             href="https://github.com/javier25arroyo"

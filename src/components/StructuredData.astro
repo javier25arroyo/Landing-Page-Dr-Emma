@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import reception from '../assets/recepcion.webp';
+import doctorPhoto from '../assets/foto_principal.webp';
 import { getRelativeLocaleUrl } from '../i18n/routing';
 import { useTranslations } from '../i18n/utils';
 import { whatsappUrl } from '../lib/contact';
@@ -33,11 +34,28 @@ const images = await Promise.all(
 const pageUrl = new URL(getRelativeLocaleUrl(locale, ''), site).href;
 const businessId = `${new URL(getRelativeLocaleUrl('es', ''), site).href}#clinica`;
 const websiteId = `${new URL(getRelativeLocaleUrl('es', ''), site).href}#sitio`;
+const doctorId = `${new URL(getRelativeLocaleUrl('es', ''), site).href}#dra-emmanuela-mata`;
+const doctorImage = await getImage({ src: doctorPhoto, width: 704, format: 'jpeg', quality: 82 });
+
+// La persona va aparte del consultorio: las búsquedas por su nombre apuntan a
+// ella, y Google une las dos entidades por `employee` / `worksFor`.
+const doctor = {
+  '@type': 'Person',
+  '@id': doctorId,
+  name: 'Emmanuela Mata',
+  honorificPrefix: locale === 'en' ? 'Dr.' : 'Dra.',
+  jobTitle: t.hero.cardRole,
+  image: new URL(doctorImage.src, site).href,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Latina de Costa Rica' },
+  worksFor: { '@id': businessId },
+  sameAs: ['https://www.instagram.com/dra.emmanuela_mata/'],
+};
 
 const dentist = {
   '@type': 'Dentist',
   '@id': businessId,
   name: 'Dra. Emmanuela Mata',
+  alternateName: 'Vida Dental',
   url: pageUrl,
   image: images,
   logo: new URL(`${import.meta.env.BASE_URL}icon-512.png`, site).href,
@@ -50,7 +68,13 @@ const dentist = {
     addressRegion: 'Cartago',
     addressCountry: 'CR',
   },
-  areaServed: { '@type': 'City', name: 'Cartago' },
+  areaServed: [
+    { '@type': 'City', name: 'Cartago' },
+    { '@type': 'AdministrativeArea', name: 'Provincia de Cartago' },
+    { '@type': 'Country', name: 'Costa Rica' },
+  ],
+  employee: { '@id': doctorId },
+  isAcceptingNewPatients: true,
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -112,4 +136,4 @@ const faqPage = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [dentist, website, faqPage] })} />
+<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [dentist, doctor, website, faqPage] })} />

@@ -26,7 +26,7 @@ export const en: Dictionary = {
     titleLine2Pre: 'cared for',
     titleLine2Script: 'calmly',
     paragraph:
-      "At Dr. Emmanuela Mata's practice, every treatment starts with listening to you. Precise dentistry in a serene setting, designed to help you leave dental fear behind.",
+      "At Dr. Emmanuela Mata's practice in Cartago, every treatment starts with listening to you. Precise dentistry in a serene setting, designed to help you leave dental fear behind.",
     ctaPrimary: 'Book your consultation',
     note: 'Your consultation is with Dr. Emmanuela Mata herself.',
     cardName: 'Dr. Emmanuela Mata',
@@ -181,7 +181,7 @@ export const en: Dictionary = {
   langSwitcher: {
     esLabel: 'ES',
     enLabel: 'EN',
-    esAriaLabel: 'Español',
-    enAriaLabel: 'English',
+    esAriaLabel: 'ES, Español',
+    enAriaLabel: 'EN, English',
   },
 };
